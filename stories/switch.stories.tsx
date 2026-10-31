@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Switch } from "../src";
+import { Label, Switch } from "../src";
 
 const meta = {
   title: "Components/Switch",
@@ -9,10 +9,10 @@ const meta = {
     size: { control: "inline-radio", options: ["sm", "md"] },
   },
   render: (args) => (
-    <label className="flex items-center gap-3 text-body-300 font-medium select-none">
+    <Label>
       <Switch {...args} />
       Show timestamps
-    </label>
+    </Label>
   ),
 } satisfies Meta<typeof Switch>;
 

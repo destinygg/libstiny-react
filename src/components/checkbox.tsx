@@ -9,10 +9,14 @@ export function Checkbox({ className, ...props }: BaseCheckbox.Root.Props) {
           "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-xs",
           "border border-neutral-7 bg-surface text-foreground transition-colors duration-150",
           "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
-          "hover:border-neutral-8",
-          "data-checked:border-transparent data-checked:bg-primary-9 hover:data-checked:bg-primary-11",
-          "data-indeterminate:border-transparent data-indeterminate:bg-primary-9 hover:data-indeterminate:bg-primary-11",
-          "data-disabled:cursor-not-allowed data-disabled:border-neutral-7 data-disabled:bg-neutral-4 data-disabled:text-neutral-10",
+          // Checked and hover styles are scoped to enabled checkboxes, so a
+          // disabled one looks the same whatever its state.
+          "hover:not-data-disabled:border-neutral-8",
+          "not-data-disabled:data-checked:border-primary-9 not-data-disabled:data-checked:bg-primary-9",
+          "hover:not-data-disabled:data-checked:border-primary-10 hover:not-data-disabled:data-checked:bg-primary-10",
+          "not-data-disabled:data-indeterminate:border-primary-9 not-data-disabled:data-indeterminate:bg-primary-9",
+          "hover:not-data-disabled:data-indeterminate:border-primary-10 hover:not-data-disabled:data-indeterminate:bg-primary-10",
+          "data-disabled:cursor-not-allowed data-disabled:bg-neutral-4 data-disabled:text-neutral-10",
         ].join(" "),
         className,
       )}

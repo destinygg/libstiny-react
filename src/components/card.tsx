@@ -1,64 +1,119 @@
-import type { ComponentProps } from "react";
+import { useRender } from "@base-ui/react/use-render";
 import { cn } from "../utils/cn";
 
-export interface CardRootProps extends ComponentProps<"div"> {
+export interface CardRootProps extends useRender.ComponentProps<"div"> {
   /** Highlights the card with a primary border, background and glow. */
   prominent?: boolean;
 }
 
-export function CardRoot({ prominent, className, ...props }: CardRootProps) {
-  return (
-    <div
-      data-prominent={prominent ? "" : undefined}
-      className={cn(
+export function CardRoot({
+  prominent = false,
+  render,
+  ref,
+  className,
+  ...props
+}: CardRootProps) {
+  return useRender({
+    defaultTagName: "div",
+    render,
+    ref,
+    // Rendered as `data-prominent`, which the other parts style against.
+    state: { prominent },
+    props: {
+      ...props,
+      className: cn(
         "group/card flex flex-col gap-4 rounded-lg border border-border bg-surface p-6 text-body-200 text-foreground",
         "data-prominent:border-primary-7 data-prominent:bg-primary-2 data-prominent:shadow-glow-primary",
         className,
-      )}
-      {...props}
-    />
-  );
+      ),
+    },
+  });
 }
 
-export function CardHeader({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("flex flex-col gap-1", className)} {...props} />;
+export function CardHeader({
+  render,
+  ref,
+  className,
+  ...props
+}: useRender.ComponentProps<"div">) {
+  return useRender({
+    defaultTagName: "div",
+    render,
+    ref,
+    props: { ...props, className: cn("flex flex-col gap-1", className) },
+  });
 }
 
-export function CardTitle({ className, ...props }: ComponentProps<"h3">) {
-  return (
-    <h3
-      className={cn(
+/** An `<h3>` by default. Use `render={<h2 />}` to fit the page's outline. */
+export function CardTitle({
+  render,
+  ref,
+  className,
+  ...props
+}: useRender.ComponentProps<"h3">) {
+  return useRender({
+    defaultTagName: "h3",
+    render,
+    ref,
+    props: {
+      ...props,
+      className: cn(
         "m-0 font-display text-display-100 font-semibold text-foreground",
         className,
-      )}
-      {...props}
-    />
-  );
+      ),
+    },
+  });
 }
 
-export function CardDescription({ className, ...props }: ComponentProps<"p">) {
-  return (
-    <p
-      className={cn(
+export function CardDescription({
+  render,
+  ref,
+  className,
+  ...props
+}: useRender.ComponentProps<"p">) {
+  return useRender({
+    defaultTagName: "p",
+    render,
+    ref,
+    props: {
+      ...props,
+      className: cn(
         "m-0 text-body-200 font-semibold break-words text-foreground-subtle group-data-prominent/card:text-primary-11",
         className,
-      )}
-      {...props}
-    />
-  );
+      ),
+    },
+  });
 }
 
-export function CardContent({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("flex-1 text-body-200", className)} {...props} />;
+export function CardContent({
+  render,
+  ref,
+  className,
+  ...props
+}: useRender.ComponentProps<"div">) {
+  return useRender({
+    defaultTagName: "div",
+    render,
+    ref,
+    props: { ...props, className: cn("flex-1 text-body-200", className) },
+  });
 }
 
-export function CardFooter({ className, ...props }: ComponentProps<"div">) {
-  return (
-    <div
-      className={cn("flex flex-wrap items-center gap-x-4 gap-y-2", className)}
-      {...props}
-    />
-  );
+export function CardFooter({
+  render,
+  ref,
+  className,
+  ...props
+}: useRender.ComponentProps<"div">) {
+  return useRender({
+    defaultTagName: "div",
+    render,
+    ref,
+    props: {
+      ...props,
+      className: cn("flex flex-wrap items-center gap-x-4 gap-y-2", className),
+    },
+  });
 }
 
 export const Card = {

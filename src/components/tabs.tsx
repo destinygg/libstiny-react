@@ -22,7 +22,9 @@ export function TabsList({
     <BaseTabs.List
       className={withBase(
         [
-          "relative flex shadow-[inset_0_-1px_0_var(--color-neutral-7)]",
+          // Scrolls sideways when the tabs don't fit. The indicator is
+          // positioned inside the list, so it scrolls with them.
+          "relative flex overflow-x-auto [scrollbar-width:none] shadow-[inset_0_-1px_0_var(--color-neutral-7)]",
           "data-[orientation=vertical]:flex-col data-[orientation=vertical]:shadow-[inset_-1px_0_0_var(--color-neutral-7)]",
         ].join(" "),
         className,
@@ -32,7 +34,7 @@ export function TabsList({
       {children}
       <BaseTabs.Indicator
         className={[
-          "absolute bg-primary-9 transition-[translate,width,height] duration-200 ease-in-out-quart",
+          "absolute bg-primary-9 transition-[translate,width,height] duration-200 ease-in-out-quart motion-reduce:transition-none",
           "bottom-0 left-0 h-[3px] w-(--active-tab-width) translate-x-(--active-tab-left)",
           "data-[orientation=vertical]:top-0 data-[orientation=vertical]:right-0 data-[orientation=vertical]:bottom-auto data-[orientation=vertical]:left-auto",
           "data-[orientation=vertical]:h-(--active-tab-height) data-[orientation=vertical]:w-[3px]",
@@ -48,12 +50,12 @@ export function TabsTab({ className, ...props }: BaseTabs.Tab.Props) {
     <BaseTabs.Tab
       className={withBase(
         [
-          "flex h-10 cursor-pointer items-center justify-center gap-3 px-4 whitespace-nowrap select-none",
+          "flex h-10 shrink-0 cursor-pointer items-center justify-center gap-3 px-4 whitespace-nowrap select-none data-[orientation=vertical]:justify-start",
           "text-body-300 font-medium text-foreground transition-colors duration-150",
           "hover:not-data-disabled:bg-neutral-3 data-active:text-primary-11",
           "outline-none focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary-9",
           "data-disabled:cursor-not-allowed data-disabled:text-foreground-subtle",
-          "[&_svg]:size-5 [&_svg]:shrink-0",
+          "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
         ].join(" "),
         className,
       )}

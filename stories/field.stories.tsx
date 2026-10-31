@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Field, Input } from "../src";
+import { Checkbox, Field, Input, Switch } from "../src";
 
 const meta = {
   title: "Components/Field",
@@ -43,5 +43,25 @@ export const NativeValidation: Story = {
         That isn't an email address.
       </Field.Error>
     </Field.Root>
+  ),
+};
+
+export const WithControls: Story = {
+  name: "Checkbox and Switch",
+  render: (args) => (
+    <div className="flex flex-col gap-4">
+      <Field.Root {...args}>
+        <Field.Label>
+          <Checkbox />
+          Email me about new streams
+        </Field.Label>
+      </Field.Root>
+      <Field.Root {...args}>
+        <Field.Label>
+          <Switch size="sm" />
+          Show timestamps
+        </Field.Label>
+      </Field.Root>
+    </div>
   ),
 };

@@ -35,6 +35,30 @@ export const Default: Story = {
   ),
 };
 
+export const Small: Story = {
+  render: (args) => (
+    <Dialog.Root {...args}>
+      <Dialog.Trigger render={<Button intent="danger" />}>
+        Delete message
+      </Dialog.Trigger>
+      <Dialog.Popup size="sm">
+        <Dialog.Header>
+          <Dialog.Title>Delete message?</Dialog.Title>
+          <Dialog.Description>This can't be undone.</Dialog.Description>
+        </Dialog.Header>
+        <Dialog.Actions>
+          <Dialog.Close render={<Button intent="secondary" />}>
+            Cancel
+          </Dialog.Close>
+          <Dialog.Close render={<Button intent="danger" />}>
+            Delete
+          </Dialog.Close>
+        </Dialog.Actions>
+      </Dialog.Popup>
+    </Dialog.Root>
+  ),
+};
+
 export const Tall: Story = {
   name: "Taller than the screen",
   render: (args) => (

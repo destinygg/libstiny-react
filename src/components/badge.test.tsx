@@ -14,4 +14,10 @@ describe("Badge", () => {
     render(<Badge intent="success">Live</Badge>);
     expect(screen.getByText("Live")).toHaveClass("bg-success-3");
   });
+
+  it("renders a link through the render prop", () => {
+    render(<Badge render={<a href="/live" />}>Live</Badge>);
+    const link = screen.getByRole("link", { name: "Live" });
+    expect(link).toHaveClass("bg-primary-3");
+  });
 });

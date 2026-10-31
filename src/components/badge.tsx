@@ -1,9 +1,9 @@
+import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
-import type { ComponentProps } from "react";
 import { cn } from "../utils/cn";
 
 export const badgeVariants = cva(
-  "inline-flex h-6 items-center justify-center gap-2 rounded-full border px-3 text-body-100 font-semibold whitespace-nowrap [&_svg]:size-3.5",
+  "inline-flex h-6 items-center justify-center gap-2 rounded-full border px-3 text-body-100 font-semibold whitespace-nowrap [&_svg:not([class*='size-'])]:size-3.5",
   {
     variants: {
       intent: {
@@ -21,10 +21,21 @@ export const badgeVariants = cva(
 );
 
 export interface BadgeProps
-  extends ComponentProps<"span">, VariantProps<typeof badgeVariants> {}
+  extends
+    useRender.ComponentProps<"span">,
+    VariantProps<typeof badgeVariants> {}
 
-export function Badge({ intent, className, ...props }: BadgeProps) {
-  return (
-    <span className={cn(badgeVariants({ intent }), className)} {...props} />
-  );
+export function Badge({
+  intent,
+  render,
+  ref,
+  className,
+  ...props
+}: BadgeProps) {
+  return useRender({
+    defaultTagName: "span",
+    render,
+    ref,
+    props: { ...props, className: cn(badgeVariants({ intent }), className) },
+  });
 }

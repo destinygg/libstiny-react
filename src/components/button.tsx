@@ -23,9 +23,9 @@ export const buttonVariants = cva(
           "bg-danger-9 text-white hover:not-data-disabled:bg-danger-10 active:not-data-disabled:bg-danger-8",
       },
       size: {
-        sm: "h-8 gap-2 px-3 [&_svg]:size-4",
-        md: "h-10 gap-2 px-4 [&_svg]:size-5",
-        lg: "h-12 gap-4 px-6 text-body-300 [&_svg]:size-6",
+        sm: "h-8 gap-2 px-3 [&_svg:not([class*='size-'])]:size-4",
+        md: "h-10 gap-2 px-4 [&_svg:not([class*='size-'])]:size-5",
+        lg: "h-12 gap-4 px-6 text-body-300 [&_svg:not([class*='size-'])]:size-6",
       },
       iconOnly: {
         true: "aspect-square px-0",

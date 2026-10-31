@@ -5,8 +5,8 @@ import { withBase } from "../utils/cn";
 const rootVariants = cva(
   [
     "relative inline-flex shrink-0 cursor-pointer items-center rounded-full p-1",
-    "bg-neutral-3 transition-colors duration-150 hover:bg-neutral-4",
-    "data-checked:bg-primary-9 hover:data-checked:bg-primary-10",
+    "bg-neutral-3 transition-colors duration-150 hover:not-data-disabled:bg-neutral-4",
+    "data-checked:bg-primary-9 hover:not-data-disabled:data-checked:bg-primary-10",
     "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
   ],
@@ -22,7 +22,7 @@ const rootVariants = cva(
 );
 
 const thumbVariants = cva(
-  "rounded-full bg-neutral-12 transition-transform duration-200 ease-in-out-quart",
+  "rounded-full bg-neutral-12 transition-transform duration-200 ease-in-out-quart motion-reduce:transition-none",
   {
     variants: {
       size: {

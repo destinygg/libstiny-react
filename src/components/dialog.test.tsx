@@ -49,4 +49,17 @@ describe("Dialog", () => {
     );
     await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
+
+  it("applies the size variant to the popup", async () => {
+    render(
+      <Dialog.Root defaultOpen>
+        <Dialog.Popup size="sm">
+          <Dialog.Title>Small</Dialog.Title>
+        </Dialog.Popup>
+      </Dialog.Root>,
+    );
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog).toHaveClass("max-w-md", "p-6");
+    expect(dialog).not.toHaveClass("max-w-2xl", "p-8");
+  });
 });

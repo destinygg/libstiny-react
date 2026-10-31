@@ -1,5 +1,6 @@
 import { Field as BaseField } from "@base-ui/react/field";
 import { withBase } from "../utils/cn";
+import { labelClassName } from "../utils/label";
 
 export function FieldRoot({ className, ...props }: BaseField.Root.Props) {
   return (
@@ -13,10 +14,7 @@ export function FieldRoot({ className, ...props }: BaseField.Root.Props) {
 export function FieldLabel({ className, ...props }: BaseField.Label.Props) {
   return (
     <BaseField.Label
-      className={withBase(
-        "text-body-200 font-semibold text-foreground data-disabled:text-foreground-subtle",
-        className,
-      )}
+      className={withBase(labelClassName, className)}
       {...props}
     />
   );

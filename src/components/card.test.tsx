@@ -20,4 +20,17 @@ describe("Card", () => {
     const { container } = render(<Card.Root prominent />);
     expect(container.firstChild).toHaveAttribute("data-prominent");
   });
+
+  it("changes the title's heading level through the render prop", () => {
+    render(<Card.Title render={<h2 />}>Title</Card.Title>);
+    const heading = screen.getByRole("heading", { level: 2, name: "Title" });
+    expect(heading).toHaveClass("text-display-100");
+  });
+
+  it("merges a consumer className over the defaults", () => {
+    render(<Card.Content className="text-body-300">Body</Card.Content>);
+    const content = screen.getByText("Body");
+    expect(content).toHaveClass("text-body-300", "flex-1");
+    expect(content).not.toHaveClass("text-body-200");
+  });
 });

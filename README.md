@@ -71,8 +71,10 @@ Every part accepts Base UI's props unchanged, so the
   `tailwind-merge`, so `<Button className="px-8">` replaces the default
   padding. Base UI parts also accept a function of their state:
   `className={(state) => …}`.
-- **`render` swaps the element.** For example,
-  `<Button nativeButton={false} render={<a href="/" />}>`, or
+- **`render` swaps the element**, on every part including the plain ones
+  like `Card.Title` and `Badge`. For example,
+  `<Button nativeButton={false} render={<a href="/" />}>`,
+  `<Card.Title render={<h2 />}>` to fit the page's heading levels, or
   `<Dialog.Trigger render={<Button />}>` to style a trigger as a button.
 - **State is styled through Base UI's data attributes.** For example,
   `data-checked:`, `data-disabled:` and `data-invalid:` work as Tailwind
@@ -82,23 +84,24 @@ Every part accepts Base UI's props unchanged, so the
 
 ## Components
 
-| Component  | Parts                                                                                         |
-| ---------- | --------------------------------------------------------------------------------------------- |
-| `Button`   | `intent` (primary, secondary, tertiary, danger), `size` (sm, md, lg), `iconOnly`, `fullWidth` |
-| `Badge`    | `intent` (primary, accent, success, danger, neutral)                                          |
-| `Card`     | `Root` (`prominent`), `Header`, `Title`, `Description`, `Content`, `Footer`                   |
-| `Field`    | `Root`, `Label`, `Description`, `Error`                                                       |
-| `Input`    | Use inside `Field.Root`; turns red when the field is invalid                                  |
-| `Checkbox` | `indeterminate`; wrap in a `<label>` for the text                                             |
-| `Switch`   | `size` (sm, md)                                                                               |
-| `Tabs`     | `Root`, `List` (includes the sliding indicator), `Tab`, `Panel`                               |
-| `Dialog`   | `Root`, `Trigger`, `Popup`, `Header`, `Title`, `Description`, `Actions`, `Close`              |
+| Component  | Parts                                                                                                 |
+| ---------- | ----------------------------------------------------------------------------------------------------- |
+| `Button`   | `intent` (primary, secondary, tertiary, danger), `size` (sm, md, lg), `iconOnly`, `fullWidth`         |
+| `Badge`    | `intent` (primary, accent, success, danger, neutral)                                                  |
+| `Card`     | `Root` (`prominent`), `Header`, `Title`, `Description`, `Content`, `Footer`                           |
+| `Field`    | `Root`, `Label`, `Description`, `Error`                                                               |
+| `Input`    | Use inside `Field.Root`; turns red when the field is invalid                                          |
+| `Checkbox` | `indeterminate`                                                                                       |
+| `Switch`   | `size` (sm, md)                                                                                       |
+| `Label`    | Wrap a Checkbox or Switch and its text in it; inside a `Field`, use `Field.Label` the same way        |
+| `Tabs`     | `Root`, `List` (includes the sliding indicator), `Tab`, `Panel`                                       |
+| `Dialog`   | `Root`, `Trigger`, `Popup` (`size`: sm, md, lg), `Header`, `Title`, `Description`, `Actions`, `Close` |
 
 ## Development
 
 ```sh
 npm run storybook   # docs and playground on :6006
-npm test            # Vitest
+npm test            # Vitest: jsdom unit tests, plus styling tests in Chromium
 npm run typecheck
 npm run lint
 npm run build       # dist/ via tsup, plus theme.css and fonts.css

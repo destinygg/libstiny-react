@@ -5,6 +5,7 @@ export * from "./components/checkbox";
 export * from "./components/dialog";
 export * from "./components/field";
 export * from "./components/input";
+export * from "./components/label";
 export * from "./components/switch";
 export * from "./components/tabs";
 export { cn } from "./utils/cn";
