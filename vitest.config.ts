@@ -23,6 +23,10 @@ export default defineConfig({
         // focus and the order Tailwind emits state variants in all apply.
         extends: true,
         plugins: [tailwindcss()],
+        // Pre-bundle every dependency the components import before the run.
+        // Otherwise Vite finds a new one partway through, reloads the page,
+        // and the test file fails to import.
+        optimizeDeps: { entries: ["src/**/*.tsx"] },
         test: {
           name: "browser",
           include: ["src/**/*.browser.test.tsx"],

@@ -1,14 +1,17 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { withBase } from "../utils/cn";
+import { Spinner } from "./spinner";
 
 export const buttonVariants = cva(
   [
-    "inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap select-none",
+    "relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap select-none",
     "rounded-md text-body-200 font-semibold transition-colors duration-150",
     "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
     "[&_svg]:shrink-0",
-    "data-disabled:cursor-not-allowed data-disabled:bg-neutral-3 data-disabled:text-neutral-10 data-disabled:inset-ring data-disabled:inset-ring-neutral-6",
+    // A loading button is disabled too, but keeps its intent's colors.
+    "data-disabled:not-data-loading:cursor-not-allowed data-disabled:not-data-loading:bg-neutral-3 data-disabled:not-data-loading:text-neutral-10 data-disabled:not-data-loading:inset-ring data-disabled:not-data-loading:inset-ring-neutral-6",
+    "data-loading:cursor-progress",
   ],
   {
     variants: {
@@ -42,14 +45,24 @@ export const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends BaseButton.Props, VariantProps<typeof buttonVariants> {}
+  extends BaseButton.Props, VariantProps<typeof buttonVariants> {
+  /**
+   * Shows a spinner in place of the content and ignores clicks, keeping the
+   * button's size and focus. The content stays as the accessible name.
+   */
+  loading?: boolean;
+}
 
 export function Button({
   intent,
   size,
   iconOnly,
   fullWidth,
+  loading = false,
+  disabled,
+  focusableWhenDisabled,
   className,
+  children,
   ...props
 }: ButtonProps) {
   return (
@@ -58,7 +71,25 @@ export function Button({
         buttonVariants({ intent, size, iconOnly, fullWidth }),
         className,
       )}
+      disabled={disabled || loading}
+      // Keyboard users who pressed the button keep their place while it loads.
+      focusableWhenDisabled={focusableWhenDisabled ?? loading}
+      aria-busy={loading || undefined}
+      data-loading={loading || undefined}
       {...props}
-    />
+    >
+      {loading ? (
+        <>
+          {/* Transparent rather than hidden, so the content still sets the
+              width and names the button. */}
+          <span className="flex items-center gap-[inherit] opacity-0">
+            {children}
+          </span>
+          <Spinner className="absolute" />
+        </>
+      ) : (
+        children
+      )}
+    </BaseButton>
   );
 }

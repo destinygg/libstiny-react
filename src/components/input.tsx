@@ -1,23 +1,172 @@
 import { Input as BaseInput } from "@base-ui/react/input";
-import { withBase } from "../utils/cn";
+import { useRender } from "@base-ui/react/use-render";
+import { cva, type VariantProps } from "class-variance-authority";
+import { createContext, useContext, type PointerEvent, type Ref } from "react";
+import { cn, withBase } from "../utils/cn";
 
-export function Input({ className, ...props }: BaseInput.Props) {
+type InputSize = "sm" | "md" | "lg";
+
+// Lets an Input inside an InputGroup drop its own box and take the group's
+// size.
+const InputGroupContext = createContext<InputSize | null>(null);
+
+const box = [
+  "rounded-md border border-neutral-7 bg-surface transition-colors duration-150",
+  "data-invalid:border-danger-9",
+  "data-disabled:cursor-not-allowed data-disabled:bg-neutral-4 data-disabled:opacity-70",
+];
+
+const field = [
+  "w-full min-w-0 text-foreground placeholder:text-foreground-subtle outline-none",
+  // Stop Chrome's autofill from painting its own light background.
+  "autofill:shadow-[inset_0_0_0_2rem_var(--color-surface)] autofill:[-webkit-text-fill-color:var(--color-foreground)]",
+];
+
+const sizeText: Record<InputSize, string> = {
+  sm: "text-body-200",
+  md: "text-body-300",
+  lg: "text-body-300",
+};
+
+export const inputVariants = cva(
+  [
+    ...box,
+    ...field,
+    "hover:not-data-disabled:not-data-invalid:border-neutral-8 focus:not-data-invalid:border-primary-9",
+  ],
+  {
+    variants: {
+      size: {
+        sm: `h-8 px-2.5 ${sizeText.sm}`,
+        md: `h-10 px-3 ${sizeText.md}`,
+        lg: `h-12 px-4 ${sizeText.lg}`,
+      },
+    },
+    defaultVariants: { size: "md" },
+  },
+);
+
+export interface InputProps
+  extends Omit<BaseInput.Props, "size">, VariantProps<typeof inputVariants> {}
+
+export function Input({ size, className, ...props }: InputProps) {
+  const groupSize = useContext(InputGroupContext);
+  const base = groupSize
+    ? cn(
+        field,
+        "h-full flex-1 bg-transparent data-disabled:cursor-not-allowed",
+        sizeText[size ?? groupSize],
+      )
+    : inputVariants({ size });
+  return <BaseInput className={withBase(base, className)} {...props} />;
+}
+
+export interface TextareaProps extends Omit<
+  BaseInput.Props,
+  "ref" | "render" | "type"
+> {
+  ref?: Ref<HTMLTextAreaElement>;
+  rows?: number;
+}
+
+/**
+ * A multi-line Input. Resizes vertically by dragging; add
+ * `field-sizing-content` to grow with its text instead.
+ */
+export function Textarea({
+  rows = 3,
+  className,
+  ref,
+  ...props
+}: TextareaProps) {
   return (
     <BaseInput
+      // Base UI types the ref for an <input>, but forwards it to whatever
+      // element `render` produces.
+      ref={ref as Ref<HTMLInputElement>}
+      render={<textarea rows={rows} />}
       className={withBase(
-        [
-          "h-10 w-full min-w-0 rounded-md border border-neutral-7 bg-surface px-3",
-          "text-body-300 text-foreground placeholder:text-foreground-subtle",
-          "transition-colors duration-150 outline-none",
+        cn(
+          box,
+          field,
           "hover:not-data-disabled:not-data-invalid:border-neutral-8 focus:not-data-invalid:border-primary-9",
-          "data-invalid:border-danger-9",
-          "data-disabled:cursor-not-allowed data-disabled:bg-neutral-4 data-disabled:opacity-70",
-          // Stop Chrome's autofill from painting its own light background.
-          "autofill:shadow-[inset_0_0_0_2rem_var(--color-surface)] autofill:[-webkit-text-fill-color:var(--color-foreground)]",
-        ].join(" "),
+          "block min-h-20 resize-y px-3 py-2 text-body-300",
+        ),
         className,
       )}
       {...props}
     />
   );
+}
+
+const inputGroupVariants = cva(
+  [
+    "flex w-full min-w-0 cursor-text items-center rounded-md border border-neutral-7 bg-surface",
+    "text-foreground-subtle transition-colors duration-150",
+    "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+    // The group draws the box, so it takes the states of the input inside.
+    // Matching on the input keeps a disabled button in the group from
+    // greying out the whole field.
+    "hover:not-has-[input:focus]:not-has-[input[data-disabled]]:not-has-[input[data-invalid]]:border-neutral-8",
+    "has-[input:focus]:not-has-[input[data-invalid]]:border-primary-9",
+    "has-[input[data-invalid]]:border-danger-9",
+    "has-[input[data-disabled]]:cursor-not-allowed has-[input[data-disabled]]:bg-neutral-4 has-[input[data-disabled]]:opacity-70",
+  ],
+  {
+    variants: {
+      size: {
+        sm: "h-8 gap-2 px-2.5 text-body-200 [&_svg:not([class*='size-'])]:size-4",
+        md: "h-10 gap-2 px-3 text-body-300",
+        lg: "h-12 gap-3 px-4 text-body-300",
+      },
+    },
+    defaultVariants: { size: "md" },
+  },
+);
+
+export interface InputGroupProps
+  extends
+    useRender.ComponentProps<"div">,
+    VariantProps<typeof inputGroupVariants> {}
+
+/**
+ * Puts icons, text or buttons inside an Input's box, before or after it:
+ * `<InputGroup><SearchIcon /><Input /></InputGroup>`. Clicking the group
+ * outside a button focuses the input.
+ */
+export function InputGroup({
+  size,
+  render,
+  ref,
+  className,
+  onPointerDown,
+  ...props
+}: InputGroupProps) {
+  const element = useRender({
+    defaultTagName: "div",
+    render,
+    ref,
+    props: {
+      ...props,
+      className: cn(inputGroupVariants({ size }), className),
+      onPointerDown(event: PointerEvent<HTMLDivElement>) {
+        onPointerDown?.(event);
+        const target = event.target as HTMLElement;
+        if (
+          event.defaultPrevented ||
+          target.closest("input, textarea, button, a, [role=button]")
+        ) {
+          return;
+        }
+        const input = event.currentTarget.querySelector("input");
+        if (input && !input.disabled) {
+          // Keep the click from moving focus to the group after we focus the
+          // input.
+          event.preventDefault();
+          input.focus();
+        }
+      },
+    },
+  });
+  return <InputGroupContext value={size ?? "md"}>{element}</InputGroupContext>;
 }

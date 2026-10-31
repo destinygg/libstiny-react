@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { Button } from "../src";
 import { PlusIcon, TrashIcon } from "./icons";
 
@@ -72,6 +73,36 @@ export const IconOnly: Story = {
       </Button>
     </div>
   ),
+};
+
+export const Loading: Story = {
+  render: function Render(args) {
+    const [loading, setLoading] = useState(false);
+    return (
+      <div className="flex items-center gap-4">
+        <Button
+          {...args}
+          loading={loading}
+          onClick={() => {
+            setLoading(true);
+            setTimeout(() => setLoading(false), 2000);
+          }}
+        >
+          Save changes
+        </Button>
+        <Button {...args} intent="secondary" loading>
+          Secondary
+        </Button>
+        <Button {...args} intent="danger" size="sm" loading>
+          <TrashIcon />
+          Delete
+        </Button>
+        <Button {...args} iconOnly loading aria-label="Add">
+          <PlusIcon />
+        </Button>
+      </div>
+    );
+  },
 };
 
 export const Disabled: Story = {

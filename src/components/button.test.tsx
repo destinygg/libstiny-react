@@ -62,4 +62,36 @@ describe("Button", () => {
     expect(link.tagName).toBe("A");
     expect(link).toHaveClass("bg-primary-9");
   });
+
+  describe("loading", () => {
+    it("ignores clicks but stays focusable and named", async () => {
+      const onClick = vi.fn();
+      render(
+        <Button loading onClick={onClick}>
+          Save
+        </Button>,
+      );
+      const button = screen.getByRole("button", { name: "Save" });
+      expect(button).toHaveAttribute("aria-busy", "true");
+      expect(button).toHaveAttribute("data-loading");
+      await userEvent.click(button);
+      expect(onClick).not.toHaveBeenCalled();
+      await userEvent.tab();
+      expect(button).toHaveFocus();
+    });
+
+    it("keeps the content in place behind a spinner", () => {
+      render(<Button loading>Save</Button>);
+      const button = screen.getByRole("button");
+      expect(screen.getByText("Save")).toHaveClass("opacity-0");
+      expect(button.querySelector("svg[aria-hidden]")).not.toBeNull();
+    });
+
+    it("renders the content directly when not loading", () => {
+      render(<Button>Save</Button>);
+      const button = screen.getByRole("button");
+      expect(button).not.toHaveAttribute("aria-busy");
+      expect(button.querySelector("svg")).toBeNull();
+    });
+  });
 });

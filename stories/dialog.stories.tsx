@@ -35,6 +35,30 @@ export const Default: Story = {
   ),
 };
 
+export const WithCloseButton: Story = {
+  name: "With a close button",
+  render: (args) => (
+    <Dialog.Root {...args}>
+      <Dialog.Trigger render={<Button intent="secondary" />}>
+        Settings
+      </Dialog.Trigger>
+      <Dialog.Popup>
+        <Dialog.Header>
+          <Dialog.Title>
+            Chat settings, with a title long enough to wrap before the button
+          </Dialog.Title>
+          <Dialog.Description>Changes save as you go.</Dialog.Description>
+        </Dialog.Header>
+        <Field.Root>
+          <Field.Label>Flair</Field.Label>
+          <Input />
+        </Field.Root>
+        <Dialog.CloseButton />
+      </Dialog.Popup>
+    </Dialog.Root>
+  ),
+};
+
 export const Small: Story = {
   render: (args) => (
     <Dialog.Root {...args}>

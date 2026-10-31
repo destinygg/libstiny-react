@@ -10,6 +10,7 @@ const meta = {
       control: "inline-radio",
       options: ["primary", "accent", "success", "danger", "neutral"],
     },
+    size: { control: "inline-radio", options: ["sm", "md"] },
   },
 } satisfies Meta<typeof Badge>;
 
@@ -26,6 +27,26 @@ export const Intents: Story = {
       <Badge intent="success">Success</Badge>
       <Badge intent="danger">Danger</Badge>
       <Badge intent="neutral">Neutral</Badge>
+    </div>
+  ),
+};
+
+export const Small: Story = {
+  name: "Small, as a count",
+  render: () => (
+    <div className="flex items-center gap-6">
+      <span className="flex items-center gap-2 text-body-200 font-medium">
+        Notifications <Badge size="sm">3</Badge>
+      </span>
+      <span className="flex items-center gap-2 text-body-200 font-medium">
+        Reports{" "}
+        <Badge size="sm" intent="danger">
+          128
+        </Badge>
+      </span>
+      <Badge size="sm" intent="neutral">
+        Beta
+      </Badge>
     </div>
   ),
 };

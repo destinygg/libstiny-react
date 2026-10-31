@@ -20,4 +20,11 @@ describe("Badge", () => {
     const link = screen.getByRole("link", { name: "Live" });
     expect(link).toHaveClass("bg-primary-3");
   });
+
+  it("has a small size for counts", () => {
+    render(<Badge size="sm">3</Badge>);
+    const badge = screen.getByText("3");
+    expect(badge).toHaveClass("h-5");
+    expect(badge).not.toHaveClass("h-6");
+  });
 });

@@ -4,7 +4,8 @@ import { themeColor } from "../test/style";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
 import { Field } from "./field";
-import { Input } from "./input";
+import { Dialog } from "./dialog";
+import { Input, InputGroup } from "./input";
 import { Switch } from "./switch";
 import { Tabs } from "./tabs";
 
@@ -98,6 +99,21 @@ describe("Switch", () => {
 });
 
 describe("Button", () => {
+  it("keeps its width and color while loading", async () => {
+    const { rerender } = render(<Button>Save changes</Button>);
+    const button = screen.getByRole("button");
+    const width = button.getBoundingClientRect().width;
+    rerender(<Button loading>Save changes</Button>);
+    await settle();
+    expect(button.getBoundingClientRect().width).toBe(width);
+    expect(getComputedStyle(button).backgroundColor).toBe(
+      themeColor("primary-9"),
+    );
+    const spinner = button.querySelector("svg")!.getBoundingClientRect();
+    const box = button.getBoundingClientRect();
+    expect(spinner.left - box.left).toBeCloseTo(box.right - spinner.right, 0);
+  });
+
   it("lets an icon set its own size", async () => {
     render(
       <Button aria-label="Add">
@@ -138,5 +154,117 @@ describe("Tabs", () => {
     const list = screen.getByRole("tablist");
     expect(list.scrollWidth).toBeGreaterThan(list.clientWidth);
     expect(list.getBoundingClientRect().width).toBe(160);
+  });
+});
+
+describe("InputGroup", () => {
+  it("takes the input's invalid border, also while focused", async () => {
+    render(
+      <Field.Root invalid>
+        <Field.Label>Amount</Field.Label>
+        <InputGroup data-testid="group">
+          <Input />
+          kg
+        </InputGroup>
+      </Field.Root>,
+    );
+    screen.getByLabelText("Amount").focus();
+    await settle();
+    expect(getComputedStyle(screen.getByTestId("group")).borderColor).toBe(
+      themeColor("danger-9"),
+    );
+  });
+
+  it("uses the primary border while the input is focused", async () => {
+    render(
+      <InputGroup data-testid="group">
+        <Input aria-label="Search" />
+      </InputGroup>,
+    );
+    screen.getByLabelText("Search").focus();
+    // Hovered as well: hover must not take over from focus.
+    expect(
+      await hoverAndRead(screen.getByTestId("group"), "border-color"),
+    ).toBe(themeColor("primary-9"));
+  });
+
+  it("matches a plain input's height", () => {
+    render(
+      <>
+        <Input aria-label="Plain" size="sm" />
+        <InputGroup size="sm" data-testid="group">
+          <Input aria-label="Grouped" />
+        </InputGroup>
+      </>,
+    );
+    expect(screen.getByTestId("group").getBoundingClientRect().height).toBe(
+      screen.getByLabelText("Plain").getBoundingClientRect().height,
+    );
+  });
+});
+
+describe("Tabs overflow fade", () => {
+  function Overflowing() {
+    return (
+      <Tabs.Root defaultValue="a" className="w-40">
+        <Tabs.List>
+          <Tabs.Tab value="a">Overview</Tabs.Tab>
+          <Tabs.Tab value="b">Moderation</Tabs.Tab>
+          <Tabs.Tab value="c">Subscriptions</Tabs.Tab>
+        </Tabs.List>
+      </Tabs.Root>
+    );
+  }
+
+  it("fades only the end that has tabs cut off", async () => {
+    render(<Overflowing />);
+    const list = screen.getByRole("tablist");
+    expect(list).toHaveAttribute("data-overflow-end");
+    expect(list).not.toHaveAttribute("data-overflow-start");
+    expect(getComputedStyle(list).maskImage).toContain("gradient");
+
+    list.scrollLeft = list.scrollWidth;
+    await vi.waitFor(() => {
+      expect(list).toHaveAttribute("data-overflow-start");
+      expect(list).not.toHaveAttribute("data-overflow-end");
+    });
+  });
+
+  it("doesn't fade a list that fits", () => {
+    render(
+      <Tabs.Root defaultValue="a">
+        <Tabs.List>
+          <Tabs.Tab value="a">One</Tabs.Tab>
+          <Tabs.Tab value="b">Two</Tabs.Tab>
+        </Tabs.List>
+      </Tabs.Root>,
+    );
+    const list = screen.getByRole("tablist");
+    expect(list).not.toHaveAttribute("data-overflow-end");
+    expect(getComputedStyle(list).maskImage).toBe("none");
+  });
+});
+
+describe("Dialog.CloseButton", () => {
+  it("sits in the corner without covering the title", async () => {
+    render(
+      <Dialog.Root defaultOpen>
+        <Dialog.Popup>
+          <Dialog.Header>
+            <Dialog.Title>
+              A title long enough to run the full width of the dialog popup
+            </Dialog.Title>
+          </Dialog.Header>
+          <Dialog.CloseButton />
+        </Dialog.Popup>
+      </Dialog.Root>,
+    );
+    const close = await screen.findByRole("button", { name: "Close" });
+    await settle();
+    const title = screen.getByRole("heading").getBoundingClientRect();
+    const button = close.getBoundingClientRect();
+    expect(button.left).toBeGreaterThanOrEqual(title.right);
+    // Vertically centered on the title's first line.
+    expect(button.top + button.height / 2).toBeCloseTo(title.top + 12, 0);
   });
 });

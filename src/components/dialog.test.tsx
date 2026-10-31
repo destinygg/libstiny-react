@@ -62,4 +62,19 @@ describe("Dialog", () => {
     expect(dialog).toHaveClass("max-w-md", "p-6");
     expect(dialog).not.toHaveClass("max-w-2xl", "p-8");
   });
+
+  it("closes from the CloseButton, labelled Close by default", async () => {
+    render(
+      <Dialog.Root defaultOpen>
+        <Dialog.Popup>
+          <Dialog.Header>
+            <Dialog.Title>Settings</Dialog.Title>
+          </Dialog.Header>
+          <Dialog.CloseButton />
+        </Dialog.Popup>
+      </Dialog.Root>,
+    );
+    await userEvent.click(await screen.findByRole("button", { name: "Close" }));
+    await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
 });
