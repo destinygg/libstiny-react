@@ -1,0 +1,11 @@
+@import "../src/fonts.css";
+@import "tailwindcss";
+@import "../src/theme.css";
+
+/* The stories themselves use theme utilities too. */
+@source "./";
+
+/* Docs pages render stories inline on Storybook's own background. */
+.docs-story {
+  background-color: var(--color-background);
+}

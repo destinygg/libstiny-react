@@ -1,0 +1,109 @@
+# @destinygg/libstiny-react
+
+React components for destiny.gg, built on [Base UI](https://base-ui.com) and
+styled with [Tailwind CSS v4](https://tailwindcss.com). The look follows
+[libstiny](https://github.com/destinygg/libstiny): the same dark palette,
+radii and fonts. The code shares nothing with it.
+
+## Install
+
+```sh
+npm install @destinygg/libstiny-react @base-ui/react tailwindcss
+```
+
+Requires React 19 and Tailwind CSS 4.1 or newer.
+
+## Set up the styles
+
+In your app's main stylesheet:
+
+```css
+@import "tailwindcss";
+@import "@destinygg/libstiny-react/theme.css";
+```
+
+The theme brings the color scales, fonts, type scale and radii, and tells
+Tailwind to scan the package's components, so there is no `@source` to add.
+
+It **replaces** Tailwind's default palette. Use the library's scales instead:
+`neutral`, `primary`, `accent`, `success` and `danger` (steps 1–12), the alpha
+scales `black-a-*` and `white-a-*`, and the semantic colors `background`,
+`surface`, `overlay`, `border`, `foreground`, `foreground-muted` and
+`foreground-subtle`.
+
+### Fonts
+
+The theme uses Inter, Poppins (`font-display`) and JetBrains Mono
+(`font-mono`) but doesn't load them. Self-host them, or load them from Google
+Fonts by importing `fonts.css` before Tailwind:
+
+```css
+@import "@destinygg/libstiny-react/fonts.css";
+@import "tailwindcss";
+@import "@destinygg/libstiny-react/theme.css";
+```
+
+## Use
+
+```tsx
+import { Button, Dialog } from "@destinygg/libstiny-react";
+
+<Dialog.Root>
+  <Dialog.Trigger render={<Button />}>Open</Dialog.Trigger>
+  <Dialog.Popup>
+    <Dialog.Header>
+      <Dialog.Title>Hello</Dialog.Title>
+    </Dialog.Header>
+    <Dialog.Actions>
+      <Dialog.Close render={<Button intent="secondary" />}>Close</Dialog.Close>
+    </Dialog.Actions>
+  </Dialog.Popup>
+</Dialog.Root>;
+```
+
+Each component can also be imported on its own path, for example
+`@destinygg/libstiny-react/button`.
+
+Every part accepts Base UI's props unchanged, so the
+[Base UI docs](https://base-ui.com/react/overview/quick-start) apply. On top of that:
+
+- **`className` overrides the defaults.** Classes are merged with
+  `tailwind-merge`, so `<Button className="px-8">` replaces the default
+  padding. Base UI parts also accept a function of their state:
+  `className={(state) => …}`.
+- **`render` swaps the element.** For example,
+  `<Button nativeButton={false} render={<a href="/" />}>`, or
+  `<Dialog.Trigger render={<Button />}>` to style a trigger as a button.
+- **State is styled through Base UI's data attributes.** For example,
+  `data-checked:`, `data-disabled:` and `data-invalid:` work as Tailwind
+  variants in your own classes too.
+- **`cn()`** is exported for merging classes in your own components with the
+  same theme-aware rules.
+
+## Components
+
+| Component  | Parts                                                                                         |
+| ---------- | --------------------------------------------------------------------------------------------- |
+| `Button`   | `intent` (primary, secondary, tertiary, danger), `size` (sm, md, lg), `iconOnly`, `fullWidth` |
+| `Badge`    | `intent` (primary, accent, success, danger, neutral)                                          |
+| `Card`     | `Root` (`prominent`), `Header`, `Title`, `Description`, `Content`, `Footer`                   |
+| `Field`    | `Root`, `Label`, `Description`, `Error`                                                       |
+| `Input`    | Use inside `Field.Root`; turns red when the field is invalid                                  |
+| `Checkbox` | `indeterminate`; wrap in a `<label>` for the text                                             |
+| `Switch`   | `size` (sm, md)                                                                               |
+| `Tabs`     | `Root`, `List` (includes the sliding indicator), `Tab`, `Panel`                               |
+| `Dialog`   | `Root`, `Trigger`, `Popup`, `Header`, `Title`, `Description`, `Actions`, `Close`              |
+
+## Development
+
+```sh
+npm run storybook   # docs and playground on :6006
+npm test            # Vitest
+npm run typecheck
+npm run lint
+npm run build       # dist/ via tsup, plus theme.css and fonts.css
+```
+
+Releases use [Changesets](https://github.com/changesets/changesets): add one
+with `npx changeset`. Publishing a GitHub release runs a staged npm publish,
+which a maintainer approves with `npm stage approve`.

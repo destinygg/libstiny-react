@@ -1,0 +1,186 @@
+/*
+ * The libstiny-react Tailwind theme. Import it after Tailwind:
+ *
+ *   @import "tailwindcss";
+ *   @import "@destinygg/libstiny-react/theme.css";
+ */
+
+/* Scan the components that ship next to this file, so consumers don't have to
+   point Tailwind at node_modules themselves. */
+@source "./";
+
+/* `static` emits every variable, not just the ones a utility uses, so apps can
+   reach any step with var(--color-*) in their own CSS. */
+@theme static {
+  /* Tailwind's default palette is replaced, not extended: the scales below
+     are the whole color system. */
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Radix dark scales: neutral = slate, primary = blue, accent = iris,
+     danger = red, success = jade. */
+  --color-neutral-1: #111113;
+  --color-neutral-2: #18191b;
+  --color-neutral-3: #212225;
+  --color-neutral-4: #272a2d;
+  --color-neutral-5: #2e3135;
+  --color-neutral-6: #363a3f;
+  --color-neutral-7: #43484e;
+  --color-neutral-8: #5a6169;
+  --color-neutral-9: #696e77;
+  --color-neutral-10: #777b84;
+  --color-neutral-11: #afb3ba;
+  --color-neutral-12: #edeef0;
+
+  --color-primary-1: #0d1520;
+  --color-primary-2: #111927;
+  --color-primary-3: #0d2847;
+  --color-primary-4: #003362;
+  --color-primary-5: #004074;
+  --color-primary-6: #104d87;
+  --color-primary-7: #205d9e;
+  --color-primary-8: #2870bd;
+  --color-primary-9: #0090ff;
+  --color-primary-10: #3b9eff;
+  --color-primary-11: #70b8ff;
+  --color-primary-12: #c2e6ff;
+
+  --color-accent-1: #13131e;
+  --color-accent-2: #171625;
+  --color-accent-3: #202248;
+  --color-accent-4: #262a65;
+  --color-accent-5: #303374;
+  --color-accent-6: #3d3e82;
+  --color-accent-7: #4a4a95;
+  --color-accent-8: #5958b1;
+  --color-accent-9: #5b5bd6;
+  --color-accent-10: #6e6ade;
+  --color-accent-11: #b1a9ff;
+  --color-accent-12: #e0dffe;
+
+  --color-danger-1: #191111;
+  --color-danger-2: #201314;
+  --color-danger-3: #3b1219;
+  --color-danger-4: #500f1c;
+  --color-danger-5: #611623;
+  --color-danger-6: #72232d;
+  --color-danger-7: #8c333a;
+  --color-danger-8: #b54548;
+  --color-danger-9: #e5484d;
+  --color-danger-10: #ec5d5e;
+  --color-danger-11: #ff9592;
+  --color-danger-12: #ffd1d9;
+
+  --color-success-1: #0d1512;
+  --color-success-2: #121c18;
+  --color-success-3: #0f2e22;
+  --color-success-4: #0b3b2c;
+  --color-success-5: #114837;
+  --color-success-6: #1b5745;
+  --color-success-7: #246854;
+  --color-success-8: #2a7e68;
+  --color-success-9: #29a383;
+  --color-success-10: #27b08b;
+  --color-success-11: #1fd8a4;
+  --color-success-12: #adf0d4;
+
+  --color-black-a-1: #0000000d;
+  --color-black-a-2: #0000001a;
+  --color-black-a-3: #00000026;
+  --color-black-a-4: #00000033;
+  --color-black-a-5: #0000004d;
+  --color-black-a-6: #00000066;
+  --color-black-a-7: #00000080;
+  --color-black-a-8: #00000099;
+  --color-black-a-9: #000000b2;
+  --color-black-a-10: #000000cc;
+  --color-black-a-11: #000000e5;
+  --color-black-a-12: #000000f2;
+
+  --color-white-a-1: #ffffff0d;
+  --color-white-a-2: #ffffff1a;
+  --color-white-a-3: #ffffff26;
+  --color-white-a-4: #ffffff33;
+  --color-white-a-5: #ffffff4d;
+  --color-white-a-6: #ffffff66;
+  --color-white-a-7: #ffffff80;
+  --color-white-a-8: #ffffff99;
+  --color-white-a-9: #ffffffb2;
+  --color-white-a-10: #ffffffcc;
+  --color-white-a-11: #ffffffe5;
+  --color-white-a-12: #fffffff2;
+  --color-background: var(--color-neutral-1);
+  --color-surface: var(--color-neutral-2);
+  --color-overlay: var(--color-black-a-10);
+  --color-border: var(--color-neutral-6);
+  --color-foreground: var(--color-neutral-12);
+  --color-foreground-muted: var(--color-neutral-11);
+  --color-foreground-subtle: var(--color-neutral-10);
+
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: Poppins, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-body-100: 0.75rem;
+  --text-body-100--line-height: 1.125rem;
+  --text-body-200: 0.875rem;
+  --text-body-200--line-height: 1.25rem;
+  --text-body-300: 1rem;
+  --text-body-300--line-height: 1.5rem;
+  --text-body-400: 1.125rem;
+  --text-body-400--line-height: 1.75rem;
+  --text-body-500: 1.25rem;
+  --text-body-500--line-height: 1.875rem;
+
+  --text-display-100: 1.5rem;
+  --text-display-100--line-height: 1;
+  --text-display-200: 1.875rem;
+  --text-display-200--line-height: 1;
+  --text-display-300: 2.25rem;
+  --text-display-300--line-height: 1;
+  --text-display-400: 3rem;
+  --text-display-400--line-height: 1;
+  --text-display-500: 3.75rem;
+  --text-display-500--line-height: 1;
+  --text-display-600: 4.5rem;
+  --text-display-600--line-height: 1;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--font-weight: 700;
+  --text-label--letter-spacing: 0.1em;
+
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.875rem;
+
+  --shadow-popover: 0 1.625rem 3.75rem -1.125rem rgb(0 0 0 / 90%);
+  --shadow-glow-primary: 0 0 64px 0 #0077ff3a;
+
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    /* Stacking order for layers that leave the document flow. Used as
+       z-(--z-overlay) and so on. */
+    --z-overlay: 900;
+    --z-popup: 1000;
+    --z-toast: 1100;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}

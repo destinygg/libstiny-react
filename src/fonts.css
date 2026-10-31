@@ -1,0 +1,3 @@
+/* Optional: loads Inter, Poppins and JetBrains Mono from Google Fonts. Skip
+   this import if your app self-hosts the fonts. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
