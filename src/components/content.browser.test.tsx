@@ -93,6 +93,25 @@ describe("Empty", () => {
   });
 });
 
+describe("Empty spacing", () => {
+  it("keeps the description close to the title, and the rest further apart", () => {
+    render(
+      <Empty.Root>
+        <Empty.Icon data-testid="icon" />
+        <Empty.Title>Nothing here</Empty.Title>
+        <Empty.Description>Add something to start.</Empty.Description>
+      </Empty.Root>,
+    );
+    const icon = screen.getByTestId("icon").getBoundingClientRect();
+    const title = screen.getByText("Nothing here").getBoundingClientRect();
+    const description = screen
+      .getByText("Add something to start.")
+      .getBoundingClientRect();
+    expect(title.top - icon.bottom).toBe(12);
+    expect(description.top - title.bottom).toBe(4);
+  });
+});
+
 describe("Toolbar", () => {
   function Bar() {
     return (

@@ -91,7 +91,8 @@ export function EmptyDescription({
     props: {
       ...props,
       className: cn(
-        "m-0 max-w-[44ch] text-body-200 font-normal text-foreground-subtle",
+        // Pulled up from the root's 12px gap, to sit 4px under the title.
+        "m-0 -mt-2 max-w-[44ch] text-body-200 font-normal text-foreground-subtle",
         className,
       ),
     },
