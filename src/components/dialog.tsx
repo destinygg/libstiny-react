@@ -2,6 +2,7 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn, withBase } from "../utils/cn";
+import { XIcon } from "../utils/icons";
 import { Button } from "./button";
 
 export const DialogRoot = BaseDialog.Root;
@@ -139,18 +140,7 @@ export function DialogCloseButton({
       )}
       {...props}
     >
-      {children ?? (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          aria-hidden
-        >
-          <path d="M18 6 6 18M6 6l12 12" />
-        </svg>
-      )}
+      {children ?? <XIcon />}
     </BaseDialog.Close>
   );
 }

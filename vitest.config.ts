@@ -25,7 +25,9 @@ export default defineConfig({
         plugins: [tailwindcss()],
         // Pre-bundle every dependency the components import before the run.
         // Otherwise Vite finds a new one partway through, reloads the page,
-        // and the test file fails to import.
+        // and the test file fails to import. The scan only runs without a
+        // cache, so the first local run after importing a new Base UI part
+        // can still fail this way; run it again.
         optimizeDeps: { entries: ["src/**/*.tsx"] },
         test: {
           name: "browser",

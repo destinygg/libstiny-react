@@ -84,25 +84,34 @@ Every part accepts Base UI's props unchanged, so the
 
 ## Components
 
-| Component     | Parts                                                                                                                |
-| ------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `Button`      | `intent` (primary, secondary, tertiary, danger), `size` (sm, md, lg), `iconOnly`, `fullWidth`, `loading`             |
-| `Badge`       | `intent` (primary, accent, success, danger, neutral), `size` (sm, md)                                                |
-| `Card`        | `Root` (`prominent`), `Header`, `Title`, `Description`, `Content`, `Footer`                                          |
-| `Field`       | `Root`, `Label`, `Description`, `Error`                                                                              |
-| `Input`       | `size` (sm, md, lg); use inside `Field.Root`; turns red when the field is invalid                                    |
-| `Textarea`    | A multi-line `Input`; add `field-sizing-content` to grow with its text                                               |
-| `InputGroup`  | `size`; wraps an `Input` with icons, text or buttons before or after it                                              |
-| `Checkbox`    | `indeterminate`                                                                                                      |
-| `Switch`      | `size` (sm, md)                                                                                                      |
-| `Label`       | Wrap a Checkbox or Switch and its text in it; inside a `Field`, use `Field.Label` the same way                       |
-| `Tabs`        | `Root`, `List` (includes the sliding indicator; fades an edge that has tabs cut off), `Tab`, `Panel`                 |
-| `Dialog`      | `Root`, `Trigger`, `Popup` (`size`: sm, md, lg), `Header`, `Title`, `Description`, `Actions`, `Close`, `CloseButton` |
-| `AlertDialog` | Same parts as `Dialog` without `CloseButton`; small by default, and clicking outside doesn't close it                |
-| `Spinner`     | Sized to the text; hidden from assistive technology unless given an `aria-label`                                     |
+| Component     | Parts                                                                                                                                                                                                         |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`      | `intent` (primary, secondary, tertiary, danger), `size` (sm, md, lg), `iconOnly`, `fullWidth`, `loading`                                                                                                      |
+| `Badge`       | `intent` (primary, accent, success, danger, neutral), `size` (sm, md)                                                                                                                                         |
+| `Card`        | `Root` (`prominent`), `Header`, `Title`, `Description`, `Content`, `Footer`                                                                                                                                   |
+| `Field`       | `Root`, `Label`, `Description`, `Error`                                                                                                                                                                       |
+| `Input`       | `size` (sm, md, lg); use inside `Field.Root`; turns red when the field is invalid                                                                                                                             |
+| `Textarea`    | A multi-line `Input`; add `field-sizing-content` to grow with its text                                                                                                                                        |
+| `InputGroup`  | `size`; wraps an `Input` with icons, text or buttons before or after it                                                                                                                                       |
+| `Checkbox`    | `indeterminate`                                                                                                                                                                                               |
+| `Switch`      | `size` (sm, md)                                                                                                                                                                                               |
+| `Label`       | Wrap a Checkbox or Switch and its text in it; inside a `Field`, use `Field.Label` the same way                                                                                                                |
+| `Tabs`        | `Root`, `List` (includes the sliding indicator; fades an edge that has tabs cut off), `Tab`, `Panel`                                                                                                          |
+| `Dialog`      | `Root`, `Trigger`, `Popup` (`size`: sm, md, lg), `Header`, `Title`, `Description`, `Actions`, `Close`, `CloseButton`                                                                                          |
+| `AlertDialog` | Same parts as `Dialog` without `CloseButton`; small by default, and clicking outside doesn't close it                                                                                                         |
+| `Popover`     | `Root`, `Trigger`, `Popup` (`side`, `align`, `arrow`), `Title`, `Description`, `Close`, `CloseButton`                                                                                                         |
+| `Menu`        | `Root`, `Trigger`, `Popup`, `Item` and `LinkItem` (`intent`: default, danger), `CheckboxItem`, `RadioGroup`, `RadioItem`, `Group`, `GroupLabel`, `Separator`, `SubmenuRoot`, `SubmenuTrigger`, `SubmenuPopup` |
+| `Drawer`      | Off-canvas: `Root` (`swipeDirection`: left, right), `Trigger`, `Popup`, `Close`, `CloseButton`. Inline: `Panel`. Inside either: `Nav`, `Section` (`title`), `Item` (`active`), `Footer`, `ActionFooter`       |
+| `Spinner`     | Sized to the text; hidden from assistive technology unless given an `aria-label`                                                                                                                              |
 
 `AlertDialog` focuses the first action when it opens, so put the safe one
 (Cancel) first in `Actions`.
+
+`Popover`, `Menu` and `Drawer` render into a portal and include their
+positioner, backdrop and viewport, so a popup is one part. Positioning props
+(`side`, `align`, `sideOffset`, `alignOffset`) go on `Popup`; anything else for
+the positioner or portal goes in `positionerProps` or `portalProps`. Give a
+`Drawer.Popup` an `aria-label`, since a drawer usually has no visible title.
 
 ## Development
 
