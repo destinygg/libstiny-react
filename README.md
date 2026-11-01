@@ -113,6 +113,10 @@ Every part accepts Base UI's props unchanged, so the
 | `Navbar`           | `Root`, `Links`, `Item` (`active`), `IconItem`, `Title`, `Actions`, `User`                                                                                                                                    |
 | `Breadcrumb`       | `Root`, `Link`, `Current`; draws the dots between crumbs                                                                                                                                                      |
 | `Stepper`          | `Root`, `Step` (`status`: complete, current, upcoming)                                                                                                                                                        |
+| `Table`            | `Root` (`containerProps`), `Header`, `Body`, `Row`, `Head`, `Cell`; scrolls sideways inside its box when too wide                                                                                             |
+| `SectionHeader`    | `level` (defaults to 2); a heading underlined by a short primary bar                                                                                                                                          |
+| `Empty`            | `Root` (`fill`), `Icon`, `Title`, `Description`, `Action`                                                                                                                                                     |
+| `Toolbar`          | `Root` (`orientation`), `Button` and `Link` (`iconOnly`), `Group`, `Separator`; one Tab stop, with arrow keys between controls                                                                                |
 | `Spinner`          | Sized to the text; hidden from assistive technology unless given an `aria-label`                                                                                                                              |
 
 `AlertDialog` focuses the first action when it opens, so put the safe one
