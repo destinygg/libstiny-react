@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { themeColor } from "../test/style";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
@@ -267,4 +267,37 @@ describe("Dialog.CloseButton", () => {
     // Vertically centered on the title's first line.
     expect(button.top + button.height / 2).toBeCloseTo(title.top + 12, 0);
   });
+
+  it.each([
+    [375, 24],
+    [1024, 32],
+  ])(
+    "pads a dialog %ipx wide by %ipx, with the button still in line",
+    async (width, padding) => {
+      await page.viewport(width, 800);
+      render(
+        <Dialog.Root defaultOpen>
+          <Dialog.Popup>
+            <Dialog.Header>
+              <Dialog.Title>Edit todo</Dialog.Title>
+            </Dialog.Header>
+            <Dialog.CloseButton />
+          </Dialog.Popup>
+        </Dialog.Root>,
+      );
+      const close = await screen.findByRole("button", { name: "Close" });
+      await settle();
+      const popup = screen.getByRole("dialog");
+      expect(getComputedStyle(popup).paddingTop).toBe(`${padding}px`);
+      const title = screen.getByRole("heading").getBoundingClientRect();
+      const button = close.getBoundingClientRect();
+      expect(button.top + button.height / 2).toBeCloseTo(title.top + 12, 0);
+      // As far from the right edge as the title is from the left.
+      const box = popup.getBoundingClientRect();
+      expect(box.right - button.right).toBeCloseTo(
+        title.left - box.left - 4,
+        0,
+      );
+    },
+  );
 });

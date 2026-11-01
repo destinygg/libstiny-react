@@ -11,7 +11,7 @@ export const DialogClose = BaseDialog.Close;
 
 const popupVariants = cva(
   [
-    "group/dialog relative m-auto flex w-full flex-col gap-10 rounded-xl border border-border bg-surface p-8 text-foreground shadow-popover",
+    "group/dialog relative m-auto flex w-full flex-col rounded-xl border border-border bg-surface text-foreground shadow-popover",
     "outline-none transition-[opacity,scale] duration-200 ease-out-quart motion-reduce:transition-none",
     "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
   ],
@@ -19,8 +19,9 @@ const popupVariants = cva(
     variants: {
       size: {
         sm: "max-w-md gap-8 p-6",
-        md: "max-w-2xl",
-        lg: "max-w-4xl",
+        // Tighter on phones, where the viewport's own margin is smaller too.
+        md: "max-w-2xl gap-8 p-6 sm:gap-10 sm:p-8",
+        lg: "max-w-4xl gap-8 p-6 sm:gap-10 sm:p-8",
       },
     },
     defaultVariants: { size: "md" },
@@ -135,7 +136,7 @@ export function DialogCloseButton({
       data-dialog-close=""
       render={<Button intent="tertiary" size="sm" iconOnly />}
       className={withBase(
-        "absolute top-7 right-7 text-foreground-muted group-data-[size=sm]/dialog:top-5 group-data-[size=sm]/dialog:right-5",
+        "absolute top-5 right-5 sm:top-7 sm:right-7 text-foreground-muted group-data-[size=sm]/dialog:top-5 group-data-[size=sm]/dialog:right-5",
         className,
       )}
       {...props}
