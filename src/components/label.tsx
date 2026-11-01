@@ -3,8 +3,8 @@ import { cn } from "../utils/cn";
 import { labelClassName } from "../utils/label";
 
 /**
- * A label for a Checkbox or Switch outside a Field: wrap the control and its
- * text in it. Inside a Field, use Field.Label the same way.
+ * A label for a Checkbox, Radio or Switch outside a Field: wrap the control
+ * and its text in it. Inside a Field, use Field.Label the same way.
  */
 export function Label({
   render,

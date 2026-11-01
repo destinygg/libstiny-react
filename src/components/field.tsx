@@ -20,6 +20,23 @@ export function FieldLabel({ className, ...props }: BaseField.Label.Props) {
   );
 }
 
+/**
+ * One option in a group of Radios or Checkboxes, holding its `Field.Label`
+ * and an optional `Field.Description`.
+ */
+export function FieldItem({ className, ...props }: BaseField.Item.Props) {
+  return (
+    <BaseField.Item
+      className={withBase(
+        // Lines the description up with the label's text, past the control.
+        "flex flex-col gap-1 [&:has([role=checkbox],[role=radio])>p]:pl-7",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
 export function FieldDescription({
   className,
   ...props
@@ -44,6 +61,7 @@ export function FieldError({ className, ...props }: BaseField.Error.Props) {
 export const Field = {
   Root: FieldRoot,
   Label: FieldLabel,
+  Item: FieldItem,
   Description: FieldDescription,
   Error: FieldError,
 };
