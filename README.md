@@ -108,6 +108,11 @@ Every part accepts Base UI's props unchanged, so the
 | `Menu`             | `Root`, `Trigger`, `Popup`, `Item` and `LinkItem` (`intent`: default, danger), `CheckboxItem`, `RadioGroup`, `RadioItem`, `Group`, `GroupLabel`, `Separator`, `SubmenuRoot`, `SubmenuTrigger`, `SubmenuPopup` |
 | `Drawer`           | Off-canvas: `Root` (`swipeDirection`: left, right), `Trigger`, `Popup`, `Close`, `CloseButton`. Inline: `Panel`. Inside either: `Nav`, `Section` (`title`), `Item` (`active`), `Footer`, `ActionFooter`       |
 | `ToastProvider`    | Wrap the app once; add toasts with `useToastManager()`, or from outside React with `createToastManager()`. `type`: info, success, error, loading                                                              |
+| `Alert`            | `Root` (`intent`: neutral, primary, success, danger), `Content`, `Title`, `Description`, `Actions`; a banner in the page. No role by default: add `role="status"` or `role="alert"` to announce it            |
+| `SideNav`          | `Root`, `Item` (`active`), `Category`, `CategoryTrigger`, `CategoryPanel`                                                                                                                                     |
+| `Navbar`           | `Root`, `Links`, `Item` (`active`), `IconItem`, `Title`, `Actions`, `User`                                                                                                                                    |
+| `Breadcrumb`       | `Root`, `Link`, `Current`; draws the dots between crumbs                                                                                                                                                      |
+| `Stepper`          | `Root`, `Step` (`status`: complete, current, upcoming)                                                                                                                                                        |
 | `Spinner`          | Sized to the text; hidden from assistive technology unless given an `aria-label`                                                                                                                              |
 
 `AlertDialog` focuses the first action when it opens, so put the safe one

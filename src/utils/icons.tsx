@@ -39,3 +39,11 @@ export function ChevronRightIcon(props: ComponentProps<"svg">) {
     </Icon>
   );
 }
+
+export function ChevronDownIcon(props: ComponentProps<"svg">) {
+  return (
+    <Icon {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </Icon>
+  );
+}
