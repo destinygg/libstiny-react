@@ -107,6 +107,7 @@ Every part accepts Base UI's props unchanged, so the
 | `Popover`          | `Root`, `Trigger`, `Popup` (`side`, `align`, `arrow`), `Title`, `Description`, `Close`, `CloseButton`                                                                                                         |
 | `Menu`             | `Root`, `Trigger`, `Popup`, `Item` and `LinkItem` (`intent`: default, danger), `CheckboxItem`, `RadioGroup`, `RadioItem`, `Group`, `GroupLabel`, `Separator`, `SubmenuRoot`, `SubmenuTrigger`, `SubmenuPopup` |
 | `Drawer`           | Off-canvas: `Root` (`swipeDirection`: left, right), `Trigger`, `Popup`, `Close`, `CloseButton`. Inline: `Panel`. Inside either: `Nav`, `Section` (`title`), `Item` (`active`), `Footer`, `ActionFooter`       |
+| `ToastProvider`    | Wrap the app once; add toasts with `useToastManager()`, or from outside React with `createToastManager()`. `type`: info, success, error, loading                                                              |
 | `Spinner`          | Sized to the text; hidden from assistive technology unless given an `aria-label`                                                                                                                              |
 
 `AlertDialog` focuses the first action when it opens, so put the safe one
@@ -117,6 +118,24 @@ positioner, backdrop and viewport, so a popup is one part. Positioning props
 (`side`, `align`, `sideOffset`, `alignOffset`) go on `Popup`; anything else for
 the positioner or portal goes in `positionerProps` or `portalProps`. Give a
 `Drawer.Popup` an `aria-label`, since a drawer usually has no visible title.
+
+Toasts stack in the bottom-right corner and fan out when hovered or focused.
+`F6` moves focus to them. Their colors come from the toast's `type`, so
+`promise()` turns a loading toast green or red on its own:
+
+```tsx
+const toastManager = useToastManager();
+toastManager.add({ title: "Saved", type: "success" });
+toastManager.add({
+  title: "Message deleted",
+  actionProps: { children: "Undo", onClick: restore },
+});
+toastManager.promise(upload(file), {
+  loading: "Uploading…",
+  success: "Uploaded",
+  error: "Upload failed",
+});
+```
 
 ## Development
 

@@ -17,4 +17,5 @@ export * from "./components/segmented-control";
 export * from "./components/spinner";
 export * from "./components/switch";
 export * from "./components/tabs";
+export * from "./components/toast";
 export { cn } from "./utils/cn";
