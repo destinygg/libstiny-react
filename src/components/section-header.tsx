@@ -8,7 +8,7 @@ export interface SectionHeaderProps extends ComponentProps<"div"> {
 
 /**
  * A section's heading, underlined by a short primary bar. The bar is as wide
- * as the heading, less 3rem.
+ * as the heading, less 3rem, but at least 2rem so a short heading keeps it.
  */
 export function SectionHeader({
   level = 2,
@@ -22,7 +22,10 @@ export function SectionHeader({
       <Heading className="m-0 font-display text-display-300 font-semibold text-foreground">
         {children}
       </Heading>
-      <span aria-hidden className="mr-12 h-2 rounded-full bg-primary-9" />
+      <span
+        aria-hidden
+        className="h-2 w-[max(2rem,calc(100%-3rem))] rounded-full bg-primary-9"
+      />
     </div>
   );
 }

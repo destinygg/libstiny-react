@@ -3,7 +3,9 @@ import { withBase } from "../utils/cn";
 
 /**
  * Groups related controls under a legend. To label a RadioGroup, render one
- * as the other: `<Fieldset.Root render={<RadioGroup />}>`.
+ * as the other: `<Fieldset.Root render={<RadioGroup />}>`. Both set their own
+ * flex layout, so for another layout, such as a grid of Choiceboxes, wrap
+ * the options in an element of their own rather than restyling the Root.
  */
 export function FieldsetRoot({ className, ...props }: BaseFieldset.Root.Props) {
   return (

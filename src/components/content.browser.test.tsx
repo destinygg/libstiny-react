@@ -69,6 +69,12 @@ describe("SectionHeader", () => {
     );
     expect(getComputedStyle(bar).backgroundColor).toBe(themeColor("primary-9"));
   });
+
+  it("keeps a 2rem bar under a short heading", () => {
+    render(<SectionHeader>All</SectionHeader>);
+    const bar = screen.getByRole("heading").nextElementSibling!;
+    expect(bar.getBoundingClientRect().width).toBe(32);
+  });
 });
 
 describe("Empty", () => {
