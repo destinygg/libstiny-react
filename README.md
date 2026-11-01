@@ -116,7 +116,12 @@ Every part accepts Base UI's props unchanged, so the
 | `Table`            | `Root` (`containerProps`), `Header`, `Body`, `Row`, `Head`, `Cell`; scrolls sideways inside its box when too wide                                                                                             |
 | `SectionHeader`    | `level` (defaults to 2); a heading underlined by a short primary bar                                                                                                                                          |
 | `Empty`            | `Root` (`fill`), `Icon`, `Title`, `Description`, `Action`                                                                                                                                                     |
-| `Toolbar`          | `Root` (`orientation`), `Button` and `Link` (`iconOnly`), `Group`, `Separator`; one Tab stop, with arrow keys between controls                                                                                |
+| `Toolbar`          | `Root` (`orientation`), `Button`, `Toggle` and `Link` (`iconOnly`), `Group`, `Separator`; one Tab stop, with arrow keys between controls                                                                      |
+| `Avatar`           | `src`, `alt`, `size` (sm, md, lg, xl, inline); a photo in a circle that falls back to destiny.gg's buddy when there's none or it fails to load                                                                |
+| `Select`           | `Root` (pass the options as `items` so the trigger shows their labels), `Label`, `Trigger` (`size`, `placeholder`), `Popup`, `Item`, `Group`, `GroupLabel`, `Separator`                                       |
+| `Tooltip`          | `Provider`, `Root`, `Trigger`, `Popup` (`side`); a visual label only, so the trigger keeps its own `aria-label`                                                                                               |
+| `Toggle`           | `size` (sm, md), `iconOnly`; a button that stays pressed. `ToggleGroup` makes a row of them, one at a time unless `multiple`. In a toolbar, use `Toolbar.Toggle`                                              |
+| `Skeleton`         | A loading placeholder; a line of text by default, shaped with classes                                                                                                                                         |
 | `Spinner`          | Sized to the text; hidden from assistive technology unless given an `aria-label`                                                                                                                              |
 
 `AlertDialog` focuses the first action when it opens, so put the safe one

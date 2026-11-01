@@ -47,3 +47,11 @@ export function ChevronDownIcon(props: ComponentProps<"svg">) {
     </Icon>
   );
 }
+
+export function ChevronUpIcon(props: ComponentProps<"svg">) {
+  return (
+    <Icon {...props}>
+      <path d="m18 15-6-6-6 6" />
+    </Icon>
+  );
+}

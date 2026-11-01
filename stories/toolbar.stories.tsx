@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Menu, Textarea, Toolbar } from "../src";
+import { Menu, Textarea, ToggleGroup, Toolbar } from "../src";
 import {
   BoldIcon,
   ChevronDownIcon,
@@ -21,17 +21,17 @@ export const Default: Story = {
   render: () => (
     <div className="flex w-[30rem] flex-col gap-2">
       <Toolbar.Root aria-label="Formatting">
-        <Toolbar.Group aria-label="Style">
-          <Toolbar.Button iconOnly aria-label="Bold">
+        <ToggleGroup aria-label="Style" multiple defaultValue={["bold"]}>
+          <Toolbar.Toggle value="bold" iconOnly aria-label="Bold">
             <BoldIcon />
-          </Toolbar.Button>
-          <Toolbar.Button iconOnly aria-label="Italic">
+          </Toolbar.Toggle>
+          <Toolbar.Toggle value="italic" iconOnly aria-label="Italic">
             <ItalicIcon />
-          </Toolbar.Button>
+          </Toolbar.Toggle>
           <Toolbar.Button iconOnly aria-label="Link" disabled>
             <LinkIcon />
           </Toolbar.Button>
-        </Toolbar.Group>
+        </ToggleGroup>
         <Toolbar.Separator />
         <Menu.Root>
           <Menu.Trigger render={<Toolbar.Button />}>

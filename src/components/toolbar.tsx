@@ -1,3 +1,4 @@
+import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { Toolbar as BaseToolbar } from "@base-ui/react/toolbar";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn, withBase } from "../utils/cn";
@@ -30,6 +31,9 @@ const itemVariants = cva(
     "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-sm whitespace-nowrap select-none",
     "text-body-200 font-semibold text-foreground no-underline transition-colors duration-150",
     "hover:not-data-disabled:bg-neutral-5 active:not-data-disabled:bg-neutral-4 data-popup-open:bg-neutral-5",
+    // A pressed Toggle reads in the brand color, so it stands apart from a
+    // hovered button.
+    "data-pressed:bg-primary-4 data-pressed:text-primary-11 hover:not-data-disabled:data-pressed:bg-primary-5",
     "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
     // A disabled control stays in place, dimmed.
     "data-disabled:cursor-not-allowed data-disabled:opacity-40",
@@ -85,6 +89,44 @@ export function ToolbarLink({
   );
 }
 
+export interface ToolbarToggleProps
+  extends
+    Pick<
+      BaseToggle.Props,
+      "value" | "pressed" | "defaultPressed" | "onPressedChange"
+    >,
+    Omit<BaseToolbar.Button.Props, "value">,
+    ItemVariants {}
+
+/**
+ * A button that stays pressed, such as Bold. Put several in a ToggleGroup
+ * to make them exclusive, giving each a `value`.
+ */
+export function ToolbarToggle({
+  value,
+  pressed,
+  defaultPressed,
+  onPressedChange,
+  iconOnly,
+  className,
+  ...props
+}: ToolbarToggleProps) {
+  return (
+    <BaseToolbar.Button
+      render={
+        <BaseToggle
+          value={value}
+          pressed={pressed}
+          defaultPressed={defaultPressed}
+          onPressedChange={onPressedChange}
+        />
+      }
+      className={withBase(itemVariants({ iconOnly }), className)}
+      {...props}
+    />
+  );
+}
+
 /** Sets related controls apart. */
 export function ToolbarGroup({ className, ...props }: BaseToolbar.Group.Props) {
   return (
@@ -121,6 +163,7 @@ export function ToolbarSeparator({
 export const Toolbar = {
   Root: ToolbarRoot,
   Button: ToolbarButton,
+  Toggle: ToolbarToggle,
   Link: ToolbarLink,
   Group: ToolbarGroup,
   Separator: ToolbarSeparator,
