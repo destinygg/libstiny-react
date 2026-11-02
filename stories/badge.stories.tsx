@@ -50,3 +50,20 @@ export const Small: Story = {
     </div>
   ),
 };
+
+/** A dot before the text, for a status. */
+export const Dot: Story = {
+  render: () => (
+    <div className="flex items-center gap-2">
+      <Badge intent="danger" dot>
+        Live
+      </Badge>
+      <Badge intent="success" dot size="sm">
+        Online
+      </Badge>
+      <Badge intent="neutral" dot>
+        Offline
+      </Badge>
+    </div>
+  ),
+};

@@ -1,13 +1,15 @@
 import { Toast as BaseToast } from "@base-ui/react/toast";
 import type { ReactNode } from "react";
+import { cn } from "../utils/cn";
 import { XIcon } from "../utils/icons";
 import { Button } from "./button";
 import { Spinner } from "./spinner";
 
 /*
- * Toasts stack in the bottom-right corner, with the newest in front and the
- * ones behind peeking out. Hovering or focusing the stack fans them out.
- * Swipe one down or right to dismiss it.
+ * Toasts stack in the bottom-right corner, or at the top center with
+ * `position="top-center"`, with the newest in front and the ones behind
+ * peeking out. Hovering or focusing the stack fans them out. Swipe one
+ * toward the screen's edge, or right, to dismiss it.
  *
  * A toast's `type` picks its colors: "info", "success", "error", or
  * "loading" (with a spinner). Without one it's neutral. `promise()` sets
@@ -17,45 +19,53 @@ import { Spinner } from "./spinner";
 // Base UI sets these per toast. The stack is laid out from them:
 // --toast-index counts back from the frontmost toast, --toast-offset-y is
 // where the toast sits when the stack is fanned out, and the swipe vars
-// follow the pointer. --title is the title's color: brighter than the text
-// on a neutral toast, the same color on a colored one.
+// follow the pointer. --sign is the way the stack grows: -1 up from the
+// bottom, 1 down from the top. --title is the title's color: brighter than
+// the text on a neutral toast, the same color on a colored one.
 const rootClassName = [
   "[--gap:0.75rem] [--peek:0.75rem]",
   "[--scale:max(0,1-var(--toast-index)*0.1)] [--shrink:calc(1-var(--scale))]",
   "[--height:var(--toast-frontmost-height,var(--toast-height))]",
-  "[--offset-y:calc(var(--toast-offset-y)*-1-var(--toast-index)*var(--gap)+var(--toast-swipe-movement-y))]",
+  "[--sign:-1] in-data-[position=top-center]:[--sign:1]",
+  "[--offset-y:calc(var(--sign)*(var(--toast-offset-y)+var(--toast-index)*var(--gap))+var(--toast-swipe-movement-y))]",
   "absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom select-none",
+  "in-data-[position=top-center]:top-0 in-data-[position=top-center]:bottom-auto in-data-[position=top-center]:origin-top",
   "rounded-md border border-neutral-6 bg-neutral-3 text-foreground-muted shadow-popover [--title:var(--color-foreground)]",
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
   "data-[type=info]:border-primary-6 data-[type=info]:bg-primary-3 data-[type=info]:text-primary-11 data-[type=info]:[--title:currentColor]",
   "data-[type=success]:border-success-6 data-[type=success]:bg-success-3 data-[type=success]:text-success-11 data-[type=success]:[--title:currentColor]",
   "data-[type=error]:border-danger-6 data-[type=error]:bg-danger-3 data-[type=error]:text-danger-11 data-[type=error]:[--title:currentColor]",
   // Collapsed, every toast takes the frontmost one's height, and the ones
-  // behind shrink and peek out above it.
+  // behind shrink and peek out beyond it.
   "h-(--height) data-expanded:h-(--toast-height)",
-  "[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-var(--toast-index)*var(--peek)-var(--shrink)*var(--height)))_scale(var(--scale))]",
+  "[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+var(--sign)*(var(--toast-index)*var(--peek)+var(--shrink)*var(--height))))_scale(var(--scale))]",
   "data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
   "[transition:transform_500ms_var(--ease-out-quart),opacity_500ms,height_150ms] data-swiping:[transition:none]",
   "motion-reduce:[transition:opacity_200ms]",
-  // Enters from below, and leaves the way it was swiped, or downwards when
-  // closed or timed out.
-  "data-starting-style:[transform:translateY(150%)]",
-  "[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)]",
+  // Enters from the screen's edge, and leaves the way it was swiped, or
+  // back to the edge when closed or timed out.
+  "[--edge:calc(var(--sign)*-150%)]",
+  "data-starting-style:[transform:translateY(var(--edge))]",
+  "[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(var(--edge))]",
   "data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]",
+  "data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]",
   "data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
   "data-ending-style:opacity-0 data-limited:opacity-0",
   // Bridges the gap to the next toast, so moving the pointer between them
   // keeps the stack fanned out.
   "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
+  "in-data-[position=top-center]:after:top-auto in-data-[position=top-center]:after:bottom-full",
 ].join(" ");
 
-function ToastList() {
+type ToastPosition = "bottom-right" | "top-center";
+
+function ToastList({ position }: { position: ToastPosition }) {
   const { toasts } = BaseToast.useToastManager();
   return toasts.map((toast) => (
     <BaseToast.Root
       key={toast.id}
       toast={toast}
-      swipeDirection={["down", "right"]}
+      swipeDirection={[position === "top-center" ? "up" : "down", "right"]}
       className={rootClassName}
     >
       <BaseToast.Content className="flex items-start gap-3 overflow-hidden p-4 not-has-[h2]:items-center transition-opacity duration-250 data-behind:opacity-0 data-expanded:opacity-100">
@@ -96,6 +106,11 @@ export interface ToastProviderProps extends BaseToast.Provider.Props {
   children?: ReactNode;
   /** Props for the portal, such as `container`. */
   portalProps?: BaseToast.Portal.Props;
+  /**
+   * Where the stack sits. "top-center" keeps toasts clear of a chat input
+   * or other controls along the bottom. Defaults to "bottom-right".
+   */
+  position?: ToastPosition;
 }
 
 /**
@@ -106,14 +121,23 @@ export interface ToastProviderProps extends BaseToast.Provider.Props {
 export function ToastProvider({
   children,
   portalProps,
+  position = "bottom-right",
   ...props
 }: ToastProviderProps) {
   return (
     <BaseToast.Provider {...props}>
       {children}
       <BaseToast.Portal {...portalProps}>
-        <BaseToast.Viewport className="fixed right-4 bottom-4 z-(--z-toast) w-[calc(100vw-2rem)] outline-none sm:right-8 sm:bottom-8 sm:w-90">
-          <ToastList />
+        <BaseToast.Viewport
+          data-position={position}
+          className={cn(
+            "fixed z-(--z-toast) w-[calc(100vw-2rem)] outline-none sm:w-90",
+            position === "top-center"
+              ? "top-4 left-1/2 -translate-x-1/2 sm:top-8"
+              : "right-4 bottom-4 sm:right-8 sm:bottom-8",
+          )}
+        >
+          <ToastList position={position} />
         </BaseToast.Viewport>
       </BaseToast.Portal>
     </BaseToast.Provider>

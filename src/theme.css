@@ -165,6 +165,17 @@
 
   --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
   --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* A bar sliding across its track, for progress with no known amount. */
+  --animate-indeterminate: indeterminate 1.5s var(--ease-in-out-quart) infinite;
+  @keyframes indeterminate {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 300% 0;
+    }
+  }
 }
 
 @layer base {

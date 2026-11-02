@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { cn } from "../utils/cn";
+import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon } from "../utils/icons";
 
 /*
  * A plain HTML table in a bordered box: Root, Header and Body, with Rows of
@@ -9,11 +10,23 @@ import { cn } from "../utils/cn";
 export interface TableRootProps extends ComponentProps<"table"> {
   /** Props for the scrolling box around the table, such as `className`. */
   containerProps?: ComponentProps<"div">;
+  /** "compact" makes rows 40px tall instead of 56px. */
+  density?: "default" | "compact";
+  /**
+   * Keeps the header in view while the rows scroll. Give the box a height
+   * for that, e.g. `containerProps={{ className: "max-h-96" }}`.
+   */
+  stickyHeader?: boolean;
+  /** Highlights rows on hover, for rows that open something when clicked. */
+  interactive?: boolean;
 }
 
 /** The `<table>`. Name it with a `<caption>` or an `aria-label`. */
 export function TableRoot({
   containerProps,
+  density = "default",
+  stickyHeader = false,
+  interactive = false,
   className,
   ...props
 }: TableRootProps) {
@@ -26,6 +39,10 @@ export function TableRoot({
       )}
     >
       <table
+        // The other parts style against these.
+        data-density={density}
+        data-sticky-header={stickyHeader || undefined}
+        data-interactive={interactive || undefined}
         className={cn(
           "w-full border-collapse text-body-200 text-foreground",
           className,
@@ -46,26 +63,11 @@ export function TableHeader({ className, ...props }: ComponentProps<"thead">) {
 }
 
 export function TableBody({ className, ...props }: ComponentProps<"tbody">) {
-  return <tbody className={className} {...props} />;
-}
-
-/** A row, ruled off from the one below it. */
-export function TableRow({ className, ...props }: ComponentProps<"tr">) {
   return (
-    <tr
-      className={cn("border-border not-last:border-b", className)}
-      {...props}
-    />
-  );
-}
-
-/** A column heading. `scope="col"` by default. */
-export function TableHead({ className, ...props }: ComponentProps<"th">) {
-  return (
-    <th
-      scope="col"
+    <tbody
       className={cn(
-        "h-14 px-5 py-3 text-left text-label whitespace-nowrap text-foreground-subtle uppercase",
+        "in-data-interactive:[&>tr]:cursor-pointer in-data-interactive:[&>tr]:transition-colors in-data-interactive:[&>tr]:duration-150",
+        "in-data-interactive:[&>tr:not([data-selected])]:hover:bg-neutral-3",
         className,
       )}
       {...props}
@@ -73,8 +75,96 @@ export function TableHead({ className, ...props }: ComponentProps<"th">) {
   );
 }
 
+export interface TableRowProps extends ComponentProps<"tr"> {
+  /**
+   * Highlights the row as chosen. Pair it with a Checkbox in the row, which
+   * is what tells assistive technology.
+   */
+  selected?: boolean;
+}
+
+/** A row, ruled off from the one below it. */
+export function TableRow({
+  selected = false,
+  className,
+  ...props
+}: TableRowProps) {
+  return (
+    <tr
+      data-selected={selected || undefined}
+      className={cn(
+        "border-border not-last:border-b data-selected:bg-primary-3",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+const cellClassName =
+  "h-14 px-5 py-3 in-data-[density=compact]:h-10 in-data-[density=compact]:py-2";
+
+export interface TableHeadProps extends ComponentProps<"th"> {
+  /**
+   * Makes the heading a button that sorts by its column, showing which way
+   * it's sorted. "none" for a sortable column that isn't the sorted one.
+   */
+  sort?: "ascending" | "descending" | "none";
+  /** Called when the heading is clicked to sort. */
+  onSort?: () => void;
+}
+
+/** A column heading. `scope="col"` by default. */
+export function TableHead({
+  sort,
+  onSort,
+  className,
+  children,
+  ...props
+}: TableHeadProps) {
+  const SortIcon =
+    sort === "ascending"
+      ? ArrowUpIcon
+      : sort === "descending"
+        ? ArrowDownIcon
+        : ArrowUpDownIcon;
+  return (
+    <th
+      scope="col"
+      aria-sort={sort}
+      className={cn(
+        cellClassName,
+        "text-left text-label whitespace-nowrap text-foreground-subtle uppercase",
+        // A sticky header loses its collapsed border, so it draws its own.
+        "in-data-sticky-header:sticky in-data-sticky-header:top-0 in-data-sticky-header:z-1 in-data-sticky-header:bg-surface in-data-sticky-header:shadow-[inset_0_-1px_var(--color-border)]",
+        className,
+      )}
+      {...props}
+    >
+      {sort ? (
+        <button
+          type="button"
+          onClick={onSort}
+          className={cn(
+            "-mx-1 inline-flex cursor-pointer items-center gap-1.5 rounded-xs px-1 uppercase transition-colors duration-150 hover:text-foreground",
+            "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+            sort !== "none" && "text-foreground",
+          )}
+        >
+          {children}
+          <SortIcon
+            className={cn("size-3.5", sort === "none" && "opacity-50")}
+          />
+        </button>
+      ) : (
+        children
+      )}
+    </th>
+  );
+}
+
 export function TableCell({ className, ...props }: ComponentProps<"td">) {
-  return <td className={cn("h-14 px-5 py-3", className)} {...props} />;
+  return <td className={cn(cellClassName, className)} {...props} />;
 }
 
 export const Table = {

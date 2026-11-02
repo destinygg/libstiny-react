@@ -4,10 +4,16 @@ import { cn } from "../utils/cn";
 export interface CardRootProps extends useRender.ComponentProps<"div"> {
   /** Highlights the card with a primary border, background and glow. */
   prominent?: boolean;
+  /**
+   * Hover and focus styles for a card that's a link or button as a whole:
+   * `<Card.Root interactive render={<a href="/vod/42" />}>`.
+   */
+  interactive?: boolean;
 }
 
 export function CardRoot({
   prominent = false,
+  interactive = false,
   render,
   ref,
   className,
@@ -17,13 +23,18 @@ export function CardRoot({
     defaultTagName: "div",
     render,
     ref,
-    // Rendered as `data-prominent`, which the other parts style against.
-    state: { prominent },
+    // Rendered as `data-prominent` and `data-interactive`, which the parts
+    // style against.
+    state: { prominent, interactive },
     props: {
       ...props,
       className: cn(
         "group/card flex flex-col gap-4 rounded-lg border border-border bg-surface p-6 text-body-200 text-foreground",
         "data-prominent:border-primary-7 data-prominent:bg-primary-2 data-prominent:shadow-glow-primary",
+        "data-interactive:cursor-pointer data-interactive:no-underline data-interactive:transition-colors data-interactive:duration-150",
+        "data-interactive:hover:border-neutral-8 data-interactive:hover:bg-neutral-3",
+        "data-interactive:data-prominent:hover:border-primary-8 data-interactive:data-prominent:hover:bg-primary-3",
+        "outline-none data-interactive:focus-visible:outline-2 data-interactive:focus-visible:outline-offset-2 data-interactive:focus-visible:outline-primary-9",
         className,
       ),
     },

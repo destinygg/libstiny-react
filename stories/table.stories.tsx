@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Badge, Table } from "../src";
+import { useState } from "react";
+import { Badge, Checkbox, Table } from "../src";
 
 const meta = {
   title: "Components/Table",
@@ -43,4 +44,98 @@ export const Default: Story = {
       </Table.Body>
     </Table.Root>
   ),
+};
+
+type Column = "name" | "amount";
+
+/**
+ * Sortable columns, compact rows, a sticky header and selectable rows that
+ * highlight on hover.
+ */
+export const Interactive: Story = {
+  render: function Render() {
+    const [sort, setSort] = useState<{ column: Column; descending: boolean }>({
+      column: "amount",
+      descending: true,
+    });
+    const [selected, setSelected] = useState<string[]>([]);
+    const rows = Array.from({ length: 12 }, (_, i) => ({
+      name: ["Bob", "Alice", "Carol", "Dave"][i % 4]! + ` ${i + 1}`,
+      amount: ((i * 37) % 500) + 5,
+    })).sort((a, b) => {
+      const order =
+        sort.column === "name"
+          ? a.name.localeCompare(b.name)
+          : a.amount - b.amount;
+      return sort.descending ? -order : order;
+    });
+    const sortFor = (column: Column) =>
+      sort.column === column
+        ? sort.descending
+          ? ("descending" as const)
+          : ("ascending" as const)
+        : ("none" as const);
+    const toggleSort = (column: Column) =>
+      setSort((current) => ({
+        column,
+        descending: current.column === column ? !current.descending : true,
+      }));
+    return (
+      <Table.Root
+        aria-label="Donations"
+        density="compact"
+        stickyHeader
+        interactive
+        containerProps={{ className: "max-h-80" }}
+      >
+        <Table.Header>
+          <Table.Row>
+            <Table.Head className="w-10">
+              <span className="sr-only">Selected</span>
+            </Table.Head>
+            <Table.Head
+              sort={sortFor("name")}
+              onSort={() => toggleSort("name")}
+            >
+              Name
+            </Table.Head>
+            <Table.Head
+              className="text-right"
+              sort={sortFor("amount")}
+              onSort={() => toggleSort("amount")}
+            >
+              Amount
+            </Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          {rows.map((row) => {
+            const isSelected = selected.includes(row.name);
+            const toggle = () =>
+              setSelected((current) =>
+                isSelected
+                  ? current.filter((name) => name !== row.name)
+                  : [...current, row.name],
+              );
+            return (
+              <Table.Row key={row.name} selected={isSelected} onClick={toggle}>
+                <Table.Cell>
+                  <Checkbox
+                    aria-label={`Select ${row.name}`}
+                    checked={isSelected}
+                    onClick={(event) => event.stopPropagation()}
+                    onCheckedChange={toggle}
+                  />
+                </Table.Cell>
+                <Table.Cell>{row.name}</Table.Cell>
+                <Table.Cell className="text-right tabular-nums">
+                  ${row.amount}
+                </Table.Cell>
+              </Table.Row>
+            );
+          })}
+        </Table.Body>
+      </Table.Root>
+    );
+  },
 };

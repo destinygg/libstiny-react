@@ -138,3 +138,15 @@ function Upload() {
 export const WithPromise: Story = {
   render: () => <Upload />,
 };
+
+/** `position="top-center"` keeps toasts clear of a chat input. */
+export const TopCenter: Story = {
+  decorators: [
+    (Story) => (
+      <ToastProvider position="top-center">
+        <Story />
+      </ToastProvider>
+    ),
+  ],
+  render: () => <Types />,
+};

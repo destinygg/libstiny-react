@@ -118,3 +118,16 @@ export const AsLink: Story = {
     children: "Go somewhere",
   },
 };
+
+/**
+ * `iconOnly="mobile"` shows just the icon below 640px, keeping the text as
+ * the name. Narrow the preview to see it.
+ */
+export const IconOnlyOnMobile: Story = {
+  render: () => (
+    <Button iconOnly="mobile">
+      <PlusIcon />
+      New todo
+    </Button>
+  ),
+};

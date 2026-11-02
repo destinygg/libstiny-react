@@ -112,3 +112,31 @@ export const Inline: Story = {
     </div>
   ),
 };
+
+/** `swipeDirection="down"` makes a sheet that rises from the bottom. */
+export const Sheet: Story = {
+  render: () => (
+    <Drawer.Root swipeDirection="down">
+      <Drawer.Trigger render={<Button intent="secondary" />}>
+        Message actions
+      </Drawer.Trigger>
+      <Drawer.Popup aria-label="Message actions">
+        <Drawer.Nav aria-label="Message actions">
+          <Drawer.Section>
+            <Drawer.Item render={<button type="button" />}>
+              <UserIcon />
+              Mention
+            </Drawer.Item>
+            <Drawer.Item render={<button type="button" />}>
+              <SettingsIcon />
+              Ignore user
+            </Drawer.Item>
+          </Drawer.Section>
+        </Drawer.Nav>
+        <Drawer.Close render={<Button intent="secondary" fullWidth />}>
+          Cancel
+        </Drawer.Close>
+      </Drawer.Popup>
+    </Drawer.Root>
+  ),
+};

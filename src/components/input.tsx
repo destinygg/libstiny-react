@@ -1,8 +1,16 @@
 import { Input as BaseInput } from "@base-ui/react/input";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
-import { createContext, useContext, type PointerEvent, type Ref } from "react";
+import {
+  createContext,
+  useContext,
+  useRef,
+  useState,
+  type PointerEvent,
+  type Ref,
+} from "react";
 import { cn, withBase } from "../utils/cn";
+import { EyeIcon, EyeOffIcon, SearchIcon, XIcon } from "../utils/icons";
 
 type InputSize = "sm" | "md" | "lg";
 
@@ -169,4 +177,108 @@ export function InputGroup({
     },
   });
   return <InputGroupContext value={size ?? "md"}>{element}</InputGroupContext>;
+}
+
+// A small icon button at the end of an InputGroup.
+const groupButtonClassName = [
+  "-mr-1 flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-subtle",
+  "transition-colors duration-150 hover:text-foreground",
+  "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+  "[&_svg]:size-4",
+].join(" ");
+
+export interface PasswordInputProps extends Omit<InputProps, "type"> {
+  /** Props for the box around it, such as `className`. */
+  groupProps?: InputGroupProps;
+}
+
+/** A password Input with a button to show what's been typed. */
+export function PasswordInput({
+  size,
+  groupProps,
+  ...props
+}: PasswordInputProps) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <InputGroup size={size} {...groupProps}>
+      <Input type={visible ? "text" : "password"} {...props} />
+      <button
+        type="button"
+        aria-label="Show password"
+        aria-pressed={visible}
+        className={groupButtonClassName}
+        onClick={() => setVisible((current) => !current)}
+      >
+        {visible ? <EyeOffIcon /> : <EyeIcon />}
+      </button>
+    </InputGroup>
+  );
+}
+
+export interface SearchInputProps extends Omit<InputProps, "type"> {
+  /** Props for the box around it, such as `className`. */
+  groupProps?: InputGroupProps;
+}
+
+/**
+ * A search Input with a magnifier, and a button to clear it once there's
+ * text. Name it with an `aria-label` or a Field.Label.
+ */
+export function SearchInput({
+  size,
+  groupProps,
+  value,
+  defaultValue,
+  onValueChange,
+  className,
+  ...props
+}: SearchInputProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [typed, setTyped] = useState(String(defaultValue ?? ""));
+  const empty = String(value ?? typed) === "";
+
+  function clear() {
+    const input = inputRef.current;
+    if (!input) return;
+    // Sets the value the way typing does, so onChange and onValueChange fire
+    // and a controlled value updates too.
+    Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )!.set!.call(input, "");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.focus();
+  }
+
+  return (
+    <InputGroup size={size} {...groupProps}>
+      <SearchIcon />
+      <Input
+        ref={inputRef}
+        type="search"
+        value={value}
+        defaultValue={defaultValue}
+        onValueChange={(next, details) => {
+          setTyped(next);
+          onValueChange?.(next, details);
+        }}
+        // The browser's own clear button would double up with ours.
+        className={withBase(
+          "[&::-webkit-search-cancel-button]:appearance-none",
+          className,
+        )}
+        {...props}
+      />
+      {!empty && (
+        <button
+          type="button"
+          aria-label="Clear search"
+          className={groupButtonClassName}
+          onClick={clear}
+        >
+          <XIcon />
+        </button>
+      )}
+    </InputGroup>
+  );
 }

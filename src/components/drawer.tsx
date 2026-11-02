@@ -24,7 +24,9 @@ export type DrawerRootProps = BaseDrawer.Root.Props;
 
 /**
  * Base UI's Drawer root. `swipeDirection` picks the edge: `"left"` (the
- * default) slides in from the left, `"right"` from the right.
+ * default) slides in from the left, `"right"` from the right, and `"down"`
+ * makes it a sheet that rises from the bottom, often better for actions on
+ * phones.
  */
 export function DrawerRoot({
   swipeDirection = "left",
@@ -61,7 +63,7 @@ export function DrawerPopup({
           "data-swiping:duration-0 data-starting-style:opacity-0 data-ending-style:opacity-0",
         ].join(" ")}
       />
-      <BaseDrawer.Viewport className="fixed inset-0 z-(--z-overlay) flex has-data-[swipe-direction=right]:justify-end">
+      <BaseDrawer.Viewport className="fixed inset-0 z-(--z-overlay) flex has-data-[swipe-direction=down]:items-end has-data-[swipe-direction=right]:justify-end">
         <BaseDrawer.Popup
           className={withBase(
             cn(
@@ -72,6 +74,12 @@ export function DrawerPopup({
               // way, faster after a harder flick.
               "[transform:translateX(var(--drawer-swipe-movement-x,0))] transition-transform duration-300 ease-out-quart motion-reduce:transition-none",
               "data-swiping:duration-0 data-swiping:select-none data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*300ms)]",
+              // A sheet: full width, as tall as its content up to 85% of the
+              // screen, with a handle to show it can be dragged down.
+              "data-[swipe-direction=down]:h-auto data-[swipe-direction=down]:max-h-[85dvh] data-[swipe-direction=down]:w-full data-[swipe-direction=down]:rounded-t-xl data-[swipe-direction=down]:border-t",
+              "data-[swipe-direction=down]:[transform:translateY(var(--drawer-swipe-movement-y,0))]",
+              "data-[swipe-direction=down]:before:mx-auto data-[swipe-direction=down]:before:-mt-2 data-[swipe-direction=down]:before:h-1 data-[swipe-direction=down]:before:w-10 data-[swipe-direction=down]:before:shrink-0 data-[swipe-direction=down]:before:rounded-full data-[swipe-direction=down]:before:bg-neutral-6 data-[swipe-direction=down]:before:content-['']",
+              "data-[swipe-direction=down]:data-starting-style:[transform:translateY(100%)] data-[swipe-direction=down]:data-ending-style:[transform:translateY(100%)]",
               "data-[swipe-direction=left]:data-starting-style:[transform:translateX(-100%)] data-[swipe-direction=left]:data-ending-style:[transform:translateX(-100%)]",
               "data-[swipe-direction=right]:data-starting-style:[transform:translateX(100%)] data-[swipe-direction=right]:data-ending-style:[transform:translateX(100%)]",
             ),

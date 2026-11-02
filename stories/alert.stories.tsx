@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Alert, Button } from "../src";
 import { InfoIcon } from "./icons";
@@ -51,4 +52,25 @@ export const Intents: Story = {
       ))}
     </div>
   ),
+};
+
+/** `Alert.CloseButton` adds an ×; removing the banner is up to you. */
+export const Dismissible: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(true);
+    return open ? (
+      <Alert.Root intent="primary">
+        <InfoIcon />
+        <Alert.Content>
+          <Alert.Title>New: gift subs to the whole chat</Alert.Title>
+          <Alert.Description>Find it on the subscribe page.</Alert.Description>
+        </Alert.Content>
+        <Alert.CloseButton onClick={() => setOpen(false)} />
+      </Alert.Root>
+    ) : (
+      <Button intent="secondary" onClick={() => setOpen(true)}>
+        Show again
+      </Button>
+    );
+  },
 };

@@ -1,6 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { Button, Field, Input, InputGroup, Textarea } from "../src";
+import {
+  Button,
+  Field,
+  Input,
+  InputGroup,
+  PasswordInput,
+  SearchInput,
+  Textarea,
+} from "../src";
 import { SearchIcon } from "./icons";
 
 const meta = {
@@ -126,5 +134,26 @@ export const Group: Story = {
         </InputGroup>
       </Field.Root>
     </div>
+  ),
+};
+
+export const Password: Story = {
+  render: () => (
+    <Field.Root className="w-72">
+      <Field.Label>Password</Field.Label>
+      <PasswordInput />
+    </Field.Root>
+  ),
+};
+
+/** The × shows once there's text, and clears it. */
+export const Search: Story = {
+  render: () => (
+    <SearchInput
+      aria-label="Search emotes"
+      placeholder="Search emotes"
+      defaultValue="pepe"
+      groupProps={{ className: "w-72" }}
+    />
   ),
 };

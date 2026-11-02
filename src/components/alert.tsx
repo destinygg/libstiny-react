@@ -1,6 +1,8 @@
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react";
 import { cn } from "../utils/cn";
+import { XIcon } from "../utils/icons";
 
 /*
  * A banner in the page flow, for a message about the page or the account:
@@ -121,10 +123,41 @@ export function AlertActions({
   });
 }
 
+/**
+ * An × at the end that dismisses the banner. Labelled "Dismiss" unless given
+ * an `aria-label`; removing the banner is up to you, in `onClick`.
+ */
+export function AlertCloseButton({
+  className,
+  children,
+  "aria-label": label = "Dismiss",
+  ...props
+}: ComponentProps<"button">) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      className={cn(
+        [
+          "-m-1 flex size-8 shrink-0 cursor-pointer items-center justify-center self-start rounded-sm",
+          "opacity-70 transition-opacity duration-150 hover:opacity-100",
+          "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+          "[&_svg:not([class*='size-'])]:size-5",
+        ],
+        className,
+      )}
+      {...props}
+    >
+      {children ?? <XIcon />}
+    </button>
+  );
+}
+
 export const Alert = {
   Root: AlertRoot,
   Content: AlertContent,
   Title: AlertTitle,
   Description: AlertDescription,
   Actions: AlertActions,
+  CloseButton: AlertCloseButton,
 };

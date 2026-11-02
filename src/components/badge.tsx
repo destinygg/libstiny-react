@@ -13,6 +13,10 @@ export const badgeVariants = cva(
         danger: "border-danger-6 bg-danger-3 text-danger-11",
         neutral: "border-neutral-6 bg-neutral-3 text-neutral-11",
       },
+      // A dot before the text, for a status such as "Live" or "Online".
+      dot: {
+        true: "before:size-1.5 before:shrink-0 before:rounded-full before:bg-current before:content-['']",
+      },
       size: {
         // For counts beside nav items and tab labels.
         sm: "h-5 min-w-5 gap-1 px-1.5 text-[0.6875rem] leading-none [&_svg:not([class*='size-'])]:size-3",
@@ -34,6 +38,7 @@ export interface BadgeProps
 export function Badge({
   intent,
   size,
+  dot,
   render,
   ref,
   className,
@@ -45,7 +50,7 @@ export function Badge({
     ref,
     props: {
       ...props,
-      className: cn(badgeVariants({ intent, size }), className),
+      className: cn(badgeVariants({ intent, size, dot }), className),
     },
   });
 }

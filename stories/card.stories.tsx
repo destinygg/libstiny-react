@@ -35,3 +35,23 @@ export const Default: Story = {};
 export const Prominent: Story = {
   args: { prominent: true },
 };
+
+/** A card that's a link as a whole, with hover and focus styles. */
+export const Interactive: Story = {
+  render: () => (
+    <div className="grid w-[40rem] grid-cols-2 gap-4">
+      <Card.Root interactive render={<a href="#" />}>
+        <Card.Header>
+          <Card.Title>Debate VOD</Card.Title>
+          <Card.Description>3 hours · Yesterday</Card.Description>
+        </Card.Header>
+      </Card.Root>
+      <Card.Root interactive prominent render={<a href="#" />}>
+        <Card.Header>
+          <Card.Title>Live now</Card.Title>
+          <Card.Description>Started 20 minutes ago</Card.Description>
+        </Card.Header>
+      </Card.Root>
+    </div>
+  ),
+};

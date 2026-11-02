@@ -1,5 +1,6 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
+import { Children, type ReactNode } from "react";
 import { withBase } from "../utils/cn";
 import { Spinner } from "./spinner";
 
@@ -32,6 +33,9 @@ export const buttonVariants = cva(
       },
       iconOnly: {
         true: "aspect-square px-0",
+        // Icon-only below 640px: the text stays as the name, visually hidden.
+        mobile:
+          "max-sm:aspect-square max-sm:px-0 max-sm:[&_[data-button-label]]:sr-only",
       },
       fullWidth: {
         true: "w-full",
@@ -53,6 +57,18 @@ export interface ButtonProps
   loading?: boolean;
 }
 
+// Wraps bare text so `iconOnly="mobile"` can hide it while keeping it as
+// the button's name.
+function labelText(children: ReactNode) {
+  return Children.map(children, (child) =>
+    typeof child === "string" || typeof child === "number" ? (
+      <span data-button-label="">{child}</span>
+    ) : (
+      child
+    ),
+  );
+}
+
 export function Button({
   intent,
   size,
@@ -62,9 +78,10 @@ export function Button({
   disabled,
   focusableWhenDisabled,
   className,
-  children,
+  children: content,
   ...props
 }: ButtonProps) {
+  const children = iconOnly === "mobile" ? labelText(content) : content;
   return (
     <BaseButton
       className={withBase(
