@@ -183,3 +183,32 @@ describe("Button iconOnly mobile", () => {
     });
   });
 });
+
+describe("Button disabled", () => {
+  it("fills and outlines a disabled secondary button", () => {
+    render(
+      <Button intent="secondary" disabled>
+        Save
+      </Button>,
+    );
+    const style = getComputedStyle(screen.getByRole("button"));
+    expect(style.backgroundColor).toBe(themeColor("neutral-3"));
+    expect(style.color).toBe(themeColor("neutral-10"));
+  });
+
+  it("leaves a disabled tertiary button unfilled and unoutlined", async () => {
+    render(
+      <Button intent="tertiary" disabled>
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole("button");
+    await userEvent.hover(button);
+    await settle();
+    const style = getComputedStyle(button);
+    expect(style.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    // Tailwind always sets the full shadow stack; every layer has 0 spread.
+    expect(style.boxShadow).not.toMatch(/0px 0px 0px [1-9]/);
+    expect(style.color).toBe(themeColor("neutral-10"));
+  });
+});

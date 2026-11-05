@@ -21,8 +21,10 @@ export const buttonVariants = cva(
           "bg-primary-9 text-white hover:not-data-disabled:bg-primary-10 active:not-data-disabled:bg-primary-8",
         secondary:
           "bg-neutral-2 text-neutral-12 inset-ring inset-ring-neutral-7 hover:not-data-disabled:bg-neutral-3 hover:not-data-disabled:inset-ring-neutral-8 active:not-data-disabled:bg-neutral-1",
+        // Disabled, it stays unfilled: a fill would make it look heavier than
+        // when it's enabled.
         tertiary:
-          "text-neutral-12 hover:not-data-disabled:bg-neutral-3 active:not-data-disabled:bg-neutral-2",
+          "text-neutral-12 hover:not-data-disabled:bg-neutral-3 active:not-data-disabled:bg-neutral-2 data-disabled:not-data-loading:bg-transparent data-disabled:not-data-loading:inset-ring-0",
         danger:
           "bg-danger-9 text-white hover:not-data-disabled:bg-danger-10 active:not-data-disabled:bg-danger-8",
       },
