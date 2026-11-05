@@ -1,12 +1,27 @@
 {
   "name": "@destinygg/libstiny-react",
   "description": "React components for destiny.gg, built on Base UI and styled with Tailwind CSS v4",
+  "keywords": [
+    "react",
+    "base-ui",
+    "tailwindcss",
+    "components",
+    "destinygg"
+  ],
+  "author": "Destiny.gg",
   "version": "0.0.0",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://github.com/destinygg/libstiny-react#readme",
+  "bugs": {
+    "url": "https://github.com/destinygg/libstiny-react/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/destinygg/libstiny-react.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "files": [
     "dist"
@@ -18,6 +33,7 @@
     },
     "./theme.css": "./dist/theme.css",
     "./fonts.css": "./dist/fonts.css",
+    "./package.json": "./package.json",
     "./*": {
       "types": "./dist/components/*.d.ts",
       "import": "./dist/components/*.js"
@@ -33,7 +49,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "storybook": "storybook dev -p 6006",
+    "storybook": "storybook dev -p 6007",
     "build-storybook": "storybook build",
     "prepack": "npm run build"
   },

@@ -165,7 +165,7 @@ toastManager.promise(upload(file), {
 ## Development
 
 ```sh
-npm run storybook   # docs and playground on :6006
+npm run storybook   # docs and playground on :6007
 npm test            # Vitest: jsdom unit tests, plus styling tests in Chromium
 npm run typecheck
 npm run lint
