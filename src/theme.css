@@ -194,4 +194,15 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
+
+  /* Tailwind draws borders and <hr> in the text color by default, which is
+     near-white here. Default to the theme's border color instead, so a bare
+     `border-b` matches the components. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
 }

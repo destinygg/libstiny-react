@@ -31,6 +31,9 @@ scales `black-a-*` and `white-a-*`, and the semantic colors `background`,
 `surface`, `overlay`, `border`, `foreground`, `foreground-muted` and
 `foreground-subtle`.
 
+Borders default to the `border` color, so a bare `border-b` or `<hr>` matches
+the components. Add a color class, such as `border-primary-7`, for any other.
+
 ### Fonts
 
 The theme uses Inter, Poppins (`font-display`) and JetBrains Mono
@@ -130,6 +133,7 @@ Every part accepts Base UI's props unchanged, so the
 | `Slider`           | `Root`, `Label`, `Value`, `Control` (one `Thumb` unless given two for a range), `Thumb`                                                                                                                                          |
 | `NumberField`      | `size`, `inputProps`; an input with − and + buttons                                                                                                                                                                              |
 | `Kbd`              | A key or shortcut; add `ml-auto` in a `Menu.Item` to push it to the end                                                                                                                                                          |
+| `Separator`        | `orientation` (horizontal, vertical); a 1px rule in the border color, with no margin of its own                                                                                                                                  |
 | `PasswordInput`    | An `Input` with a button to show what's typed                                                                                                                                                                                    |
 | `SearchInput`      | An `Input` with a magnifier and a button to clear it                                                                                                                                                                             |
 | `Spinner`          | Sized to the text; hidden from assistive technology unless given an `aria-label`                                                                                                                                                 |

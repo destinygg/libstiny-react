@@ -28,6 +28,7 @@ export * from "./components/radio";
 export * from "./components/scroll-area";
 export * from "./components/segmented-control";
 export * from "./components/select";
+export * from "./components/separator";
 export * from "./components/side-nav";
 export * from "./components/skeleton";
 export * from "./components/slider";
