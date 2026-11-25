@@ -2,7 +2,6 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "vitest/browser";
 import { themeColor } from "../test/style";
 import { Empty } from "./empty";
-import { SectionHeader } from "./section-header";
 import { Table } from "./table";
 import { Toolbar } from "./toolbar";
 
@@ -56,24 +55,6 @@ describe("Table", () => {
     const box = screen.getByRole("table").parentElement!;
     expect(box.getBoundingClientRect().width).toBe(200);
     expect(box.scrollWidth).toBeGreaterThan(box.clientWidth);
-  });
-});
-
-describe("SectionHeader", () => {
-  it("draws the bar 3rem shorter than the heading", () => {
-    render(<SectionHeader>Upcoming streams</SectionHeader>);
-    const heading = screen.getByRole("heading");
-    const bar = heading.nextElementSibling!;
-    expect(bar.getBoundingClientRect().width).toBe(
-      heading.getBoundingClientRect().width - 48,
-    );
-    expect(getComputedStyle(bar).backgroundColor).toBe(themeColor("primary-9"));
-  });
-
-  it("keeps a 2rem bar under a short heading", () => {
-    render(<SectionHeader>All</SectionHeader>);
-    const bar = screen.getByRole("heading").nextElementSibling!;
-    expect(bar.getBoundingClientRect().width).toBe(32);
   });
 });
 

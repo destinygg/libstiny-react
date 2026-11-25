@@ -26,7 +26,6 @@ export * from "./components/preview-card";
 export * from "./components/progress";
 export * from "./components/radio";
 export * from "./components/scroll-area";
-export * from "./components/section-header";
 export * from "./components/segmented-control";
 export * from "./components/select";
 export * from "./components/side-nav";
