@@ -1,5 +1,6 @@
+import { Separator as BaseSeparator } from "@base-ui/react/separator";
 import { useRender } from "@base-ui/react/use-render";
-import { cn } from "../utils/cn";
+import { cn, withBase } from "../utils/cn";
 
 export interface CardRootProps extends useRender.ComponentProps<"div"> {
   /** Highlights the card with a primary border, background and glow. */
@@ -11,6 +12,11 @@ export interface CardRootProps extends useRender.ComponentProps<"div"> {
   interactive?: boolean;
 }
 
+/**
+ * The padding comes from `--card-padding`, which `Separator` also reads to
+ * reach the card's edges. Change it with `[--card-padding:--spacing(4)]`
+ * rather than `p-4`, so separators follow.
+ */
 export function CardRoot({
   prominent = false,
   interactive = false,
@@ -29,7 +35,7 @@ export function CardRoot({
     props: {
       ...props,
       className: cn(
-        "group/card flex flex-col gap-4 rounded-lg border border-border bg-surface p-6 text-body-200 text-foreground",
+        "group/card flex flex-col gap-4 rounded-lg border border-border bg-surface p-(--card-padding) text-body-200 text-foreground [--card-padding:--spacing(6)]",
         "data-prominent:border-primary-7 data-prominent:bg-primary-2 data-prominent:shadow-glow-primary",
         "data-interactive:cursor-pointer data-interactive:no-underline data-interactive:transition-colors data-interactive:duration-150",
         "data-interactive:hover:border-neutral-8 data-interactive:hover:bg-neutral-3",
@@ -127,6 +133,29 @@ export function CardFooter({
   });
 }
 
+/**
+ * A rule across the whole card, splitting it into sections, such as a footer
+ * of actions. Spaced to match the card's padding, and two steps fainter than
+ * the card's border, so it reads as a division inside the card rather than an
+ * edge. Blue in a prominent card. For a lighter break within the content,
+ * use a plain `Separator`.
+ */
+export function CardSeparator({
+  className,
+  ...props
+}: Omit<BaseSeparator.Props, "orientation">) {
+  return (
+    <BaseSeparator
+      className={withBase(
+        // The card's gap plus this margin make up its padding on each side.
+        "-mx-(--card-padding) my-2 h-px shrink-0 bg-neutral-4 group-data-prominent/card:bg-primary-5",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
 export const Card = {
   Root: CardRoot,
   Header: CardHeader,
@@ -134,4 +163,5 @@ export const Card = {
   Description: CardDescription,
   Content: CardContent,
   Footer: CardFooter,
+  Separator: CardSeparator,
 };

@@ -55,3 +55,24 @@ export const Interactive: Story = {
     </div>
   ),
 };
+
+/** `Card.Separator` splits the card into sections across its full width. */
+export const Sections: Story = {
+  render: (args) => (
+    <Card.Root {...args} className="w-96">
+      <Card.Header>
+        <Card.Title>Chat flair</Card.Title>
+        <Card.Description>Shown next to your name in chat</Card.Description>
+      </Card.Header>
+      <Card.Content>
+        Subscribers can pick one flair at a time. It changes in chat as soon as
+        you save.
+      </Card.Content>
+      <Card.Separator />
+      <Card.Footer className="justify-end">
+        <Button intent="secondary">Cancel</Button>
+        <Button>Save</Button>
+      </Card.Footer>
+    </Card.Root>
+  ),
+};

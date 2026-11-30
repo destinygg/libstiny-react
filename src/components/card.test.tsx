@@ -33,4 +33,16 @@ describe("Card", () => {
     expect(content).toHaveClass("text-body-300", "flex-1");
     expect(content).not.toHaveClass("text-body-200");
   });
+
+  it("has a horizontal separator", () => {
+    render(
+      <Card.Root>
+        <Card.Separator />
+      </Card.Root>,
+    );
+    expect(screen.getByRole("separator")).toHaveAttribute(
+      "aria-orientation",
+      "horizontal",
+    );
+  });
 });
