@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "vitest/browser";
 import { themeColor } from "../test/style";
 import { Empty } from "./empty";
@@ -52,9 +52,82 @@ describe("Table", () => {
         </Table.Root>
       </div>,
     );
-    const box = screen.getByRole("table").parentElement!;
-    expect(box.getBoundingClientRect().width).toBe(200);
-    expect(box.scrollWidth).toBeGreaterThan(box.clientWidth);
+    const viewport = screen.getByRole("table").parentElement!;
+    expect(viewport.parentElement!.getBoundingClientRect().width).toBe(200);
+    expect(viewport.scrollWidth).toBeGreaterThan(viewport.clientWidth);
+  });
+
+  function WideTable({ width = 200 }: { width?: number }) {
+    return (
+      <div style={{ width }}>
+        <Table.Root aria-label="t">
+          <Table.Body>
+            <Table.Row>
+              <Table.Cell className="whitespace-nowrap">
+                A very long cell that doesn't fit in two hundred pixels
+              </Table.Cell>
+            </Table.Row>
+          </Table.Body>
+        </Table.Root>
+      </div>
+    );
+  }
+
+  const cutOff = (viewport: HTMLElement, side: "start" | "end") =>
+    parseFloat(
+      viewport.style.getPropertyValue(`--scroll-area-overflow-x-${side}`) ||
+        "0",
+    );
+
+  it("fades whichever side has columns cut off", async () => {
+    render(<WideTable />);
+    const viewport = screen.getByRole("table").parentElement!;
+    expect(getComputedStyle(viewport).maskImage).toContain("linear-gradient");
+    await waitFor(() => expect(cutOff(viewport, "end")).toBeGreaterThan(0));
+    expect(cutOff(viewport, "start")).toBe(0);
+    viewport.scrollLeft = viewport.scrollWidth;
+    await waitFor(() => expect(cutOff(viewport, "start")).toBeGreaterThan(0));
+    expect(cutOff(viewport, "end")).toBe(0);
+  });
+
+  it("uses the thin themed scrollbar, not the browser's", async () => {
+    render(<WideTable />);
+    const viewport = screen.getByRole("table").parentElement!;
+    const scrollbar = await waitFor(() => {
+      const found = viewport.parentElement!.querySelector(
+        "[data-orientation=horizontal]",
+      );
+      expect(found).not.toBeNull();
+      return found as HTMLElement;
+    });
+    expect(scrollbar.getBoundingClientRect().height).toBe(10);
+    expect(viewport.offsetHeight).toBe(viewport.clientHeight);
+  });
+
+  it("can be scrolled from the keyboard only while it overflows", async () => {
+    const { unmount } = render(<WideTable />);
+    const viewport = screen.getByRole("table").parentElement!;
+    await waitFor(() => expect(viewport).toHaveAttribute("tabindex", "0"));
+    await userEvent.tab();
+    expect(viewport).toHaveFocus();
+    // The box draws the ring, so the fade doesn't hide its edges.
+    expect(getComputedStyle(viewport).outlineStyle).toBe("none");
+    expect(getComputedStyle(viewport.parentElement!).outlineColor).toBe(
+      themeColor("primary-9"),
+    );
+    expect(getComputedStyle(viewport.parentElement!).outlineWidth).toBe("2px");
+    unmount();
+
+    render(<WideTable width={800} />);
+    const fits = screen.getByRole("table").parentElement!;
+    await waitFor(() => expect(fits).toHaveAttribute("tabindex", "-1"));
+  });
+
+  it("keeps sideways swipes from going back a page, but not up and down", () => {
+    render(<WideTable />);
+    const viewport = screen.getByRole("table").parentElement!;
+    expect(getComputedStyle(viewport).overscrollBehaviorX).toBe("contain");
+    expect(getComputedStyle(viewport).overscrollBehaviorY).toBe("auto");
   });
 });
 

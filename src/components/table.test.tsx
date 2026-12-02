@@ -20,7 +20,7 @@ describe("Table", () => {
       </Table.Root>,
     );
     const table = screen.getByRole("table", { name: "Top donors" });
-    expect(table.parentElement).toHaveAttribute("id", "box");
+    expect(table.parentElement!.parentElement).toHaveAttribute("id", "box");
     expect(
       screen.getByRole("columnheader", { name: "Amount" }),
     ).toHaveAttribute("scope", "col");

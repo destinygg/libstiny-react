@@ -46,6 +46,54 @@ export const Default: Story = {
   ),
 };
 
+const months = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+/**
+ * Too wide for its box, so it scrolls sideways. The side with columns cut off
+ * fades, and the scrollbar shows on hover.
+ */
+export const Wide: Story = {
+  render: () => (
+    <Table.Root aria-label="Monthly donations">
+      <Table.Header>
+        <Table.Row>
+          <Table.Head>Name</Table.Head>
+          {months.map((month) => (
+            <Table.Head key={month} className="text-right">
+              {month}
+            </Table.Head>
+          ))}
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {donors.map((donor, row) => (
+          <Table.Row key={donor.name}>
+            <Table.Cell>{donor.name}</Table.Cell>
+            {months.map((month, column) => (
+              <Table.Cell key={month} className="text-right tabular-nums">
+                ${((row + 2) * (column + 3) * 7) % 400}
+              </Table.Cell>
+            ))}
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table.Root>
+  ),
+};
+
 type Column = "name" | "amount";
 
 /**

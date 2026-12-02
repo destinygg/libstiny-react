@@ -1,15 +1,22 @@
 import type { ComponentProps } from "react";
-import { cn } from "../utils/cn";
+import { cn, withBase } from "../utils/cn";
 import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon } from "../utils/icons";
+import { ScrollArea, type ScrollAreaProps } from "./scroll-area";
 
 /*
  * A plain HTML table in a bordered box: Root, Header and Body, with Rows of
- * Head and Cell. The box scrolls sideways when the table is too wide.
+ * Head and Cell. The box scrolls sideways when the table is too wide, with
+ * the library's thin scrollbar and a fade on whichever side has columns cut
+ * off. While it overflows, keyboard users can Tab to the box and scroll it
+ * with the arrow keys.
  */
 
 export interface TableRootProps extends ComponentProps<"table"> {
-  /** Props for the scrolling box around the table, such as `className`. */
-  containerProps?: ComponentProps<"div">;
+  /**
+   * Props for the box around the table, such as `className`. It's a
+   * ScrollArea, so `viewportProps` reach the element that scrolls.
+   */
+  containerProps?: Omit<ScrollAreaProps, "children" | "orientation">;
   /** "compact" makes rows 40px tall instead of 56px. */
   density?: "default" | "compact";
   /**
@@ -30,13 +37,36 @@ export function TableRoot({
   className,
   ...props
 }: TableRootProps) {
+  const { viewportProps, ...rootProps } = containerProps ?? {};
   return (
-    <div
-      {...containerProps}
-      className={cn(
-        "overflow-x-auto rounded-xl border border-border bg-surface",
-        containerProps?.className,
+    <ScrollArea
+      // Both ways, so a box given a height scrolls down too.
+      orientation="both"
+      {...rootProps}
+      className={withBase(
+        [
+          "rounded-xl border border-border bg-surface",
+          // The fade would hide the edges of a ring on the scrolling element,
+          // so the box draws it.
+          "has-[>:focus-visible]:outline-2 has-[>:focus-visible]:outline-offset-2 has-[>:focus-visible]:outline-primary-9",
+        ].join(" "),
+        rootProps.className,
       )}
+      viewportProps={{
+        ...viewportProps,
+        className: withBase(
+          [
+            // A sideways swipe at the end stops here instead of going back a
+            // page. Up and down still pass on to the page.
+            "overscroll-auto overscroll-x-contain focus-visible:outline-none",
+            // Fades whichever side has columns cut off, since overlay
+            // scrollbars stay hidden until someone scrolls.
+            "[--fade:3rem] [--fade-dir:to_right] rtl:[--fade-dir:to_left]",
+            "[mask-image:linear-gradient(var(--fade-dir),transparent,black_min(var(--fade),var(--scroll-area-overflow-x-start,0px)),black_calc(100%-min(var(--fade),var(--scroll-area-overflow-x-end,0px))),transparent)]",
+          ].join(" "),
+          viewportProps?.className,
+        ),
+      }}
     >
       <table
         // The other parts style against these.
@@ -49,7 +79,7 @@ export function TableRoot({
         )}
         {...props}
       />
-    </div>
+    </ScrollArea>
   );
 }
 
