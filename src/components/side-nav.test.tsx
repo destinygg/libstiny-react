@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { SideNav } from "./side-nav";
 
 function Nav() {
@@ -8,13 +7,11 @@ function Nav() {
       <SideNav.Item href="#overview" active>
         Overview
       </SideNav.Item>
-      <SideNav.Category>
-        <SideNav.CategoryTrigger>Chat</SideNav.CategoryTrigger>
-        <SideNav.CategoryPanel>
-          <SideNav.Item href="#emotes">Emotes</SideNav.Item>
-          <SideNav.Item href="#filters">Filters</SideNav.Item>
-        </SideNav.CategoryPanel>
-      </SideNav.Category>
+      <SideNav.Group>
+        <SideNav.GroupLabel>Chat</SideNav.GroupLabel>
+        <SideNav.Item href="#emotes">Emotes</SideNav.Item>
+        <SideNav.Item href="#filters">Filters</SideNav.Item>
+      </SideNav.Group>
     </SideNav.Root>
   );
 }
@@ -31,23 +28,32 @@ describe("SideNav", () => {
     );
   });
 
-  it("opens categories by default and collapses them from the trigger", async () => {
+  it("names a group by its label, with its items inside", () => {
     render(<Nav />);
-    const trigger = screen.getByRole("button", { name: "Chat" });
-    expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("link", { name: "Emotes" })).toBeVisible();
-
-    await userEvent.click(trigger);
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(
-      screen.queryByRole("link", { name: "Emotes" }),
-    ).not.toBeInTheDocument();
+    const group = screen.getByRole("group", { name: "Chat" });
+    expect(group).toContainElement(
+      screen.getByRole("link", { name: "Filters" }),
+    );
   });
 
-  it("keeps a collapsed panel findable by the browser's page search", async () => {
+  it("gives every item an icon, a hidden default unless one is passed", () => {
+    render(
+      <SideNav.Root aria-label="Settings">
+        <SideNav.Item href="#a">Plain</SideNav.Item>
+        <SideNav.Item href="#b" icon={<svg data-testid="custom" />}>
+          Custom
+        </SideNav.Item>
+      </SideNav.Root>,
+    );
+    const plain = screen.getByRole("link", { name: "Plain" });
+    expect(plain.querySelector("svg")).toHaveAttribute("aria-hidden");
+    const custom = screen.getByRole("link", { name: "Custom" });
+    expect(custom.querySelectorAll("svg")).toHaveLength(1);
+    expect(custom.firstElementChild).toBe(screen.getByTestId("custom"));
+  });
+
+  it("has nothing to collapse", () => {
     render(<Nav />);
-    await userEvent.click(screen.getByRole("button", { name: "Chat" }));
-    const emotes = screen.getByText("Emotes");
-    expect(emotes.closest("[hidden]")).toHaveAttribute("hidden", "until-found");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

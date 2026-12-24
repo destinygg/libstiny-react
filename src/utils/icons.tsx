@@ -32,6 +32,14 @@ export function CheckIcon(props: ComponentProps<"svg">) {
   );
 }
 
+export function CircleSmallIcon(props: ComponentProps<"svg">) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="6" />
+    </Icon>
+  );
+}
+
 export function ChevronRightIcon(props: ComponentProps<"svg">) {
   return (
     <Icon {...props}>

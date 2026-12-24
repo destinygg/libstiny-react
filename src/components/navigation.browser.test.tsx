@@ -14,43 +14,86 @@ describe("SideNav", () => {
   function Nav() {
     return (
       <SideNav.Root aria-label="Settings" style={{ width: 240 }}>
-        <SideNav.Category>
-          <SideNav.CategoryTrigger>Chat</SideNav.CategoryTrigger>
-          <SideNav.CategoryPanel data-testid="panel">
-            <SideNav.Item href="#emotes" active>
-              Emotes
-            </SideNav.Item>
-            <SideNav.Item href="#filters">Filters</SideNav.Item>
-          </SideNav.CategoryPanel>
-        </SideNav.Category>
+        <SideNav.Item href="#overview">Overview</SideNav.Item>
+        <SideNav.Group>
+          <SideNav.GroupLabel>Chat</SideNav.GroupLabel>
+          <SideNav.Item href="#emotes" active>
+            Emotes
+          </SideNav.Item>
+          <SideNav.Item href="#filters">Filters</SideNav.Item>
+        </SideNav.Group>
         <SideNav.Item href="#about">About</SideNav.Item>
       </SideNav.Root>
     );
   }
 
-  it("indents a category's items behind a centered rule", () => {
+  it("labels a group in small, dim text, flush with its items", () => {
     render(<Nav />);
-    const panel = screen.getByTestId("panel");
-    const rule = getComputedStyle(panel, "::before");
-    const ruleCenter = parseFloat(rule.left) + parseFloat(rule.width) / 2;
-    const indent = parseFloat(getComputedStyle(panel).paddingLeft);
-    expect(ruleCenter).toBe(indent / 2);
-    expect(rule.backgroundColor).toBe(themeColor("neutral-5"));
+    const label = screen.getByText("Chat");
+    const style = getComputedStyle(label);
+    expect(style.textTransform).toBe("none");
+    expect(style.fontSize).toBe("14px");
+    expect(style.fontWeight).toBe("600");
+    expect(style.color).toBe(themeColor("foreground-subtle"));
+    const emotes = screen.getByRole("link", { name: "Emotes" });
+    const overview = screen.getByRole("link", { name: "Overview" });
+    // No indent: a group's items line up with the items outside it, and the
+    // label with their icons.
+    expect(emotes.getBoundingClientRect().left).toBe(
+      overview.getBoundingClientRect().left,
+    );
+    expect(parseFloat(style.paddingLeft)).toBe(
+      parseFloat(getComputedStyle(emotes).paddingLeft),
+    );
   });
 
-  it("collapses to nothing, pulling the next item up", async () => {
-    render(<Nav />);
-    const trigger = screen.getByRole("button", { name: "Chat" });
-    await userEvent.click(trigger);
-    await settle();
-    const about = screen.getByRole("link", { name: "About" });
-    // The category is then just its trigger and the gap after it.
-    expect(about.getBoundingClientRect().top).toBe(
-      trigger.getBoundingClientRect().bottom + 4 + 8,
+  it("lines up labels whether an item has its own icon or the default", () => {
+    render(
+      <SideNav.Root aria-label="Settings" style={{ width: 240 }}>
+        <SideNav.Item href="#a">Plain</SideNav.Item>
+        <SideNav.Item href="#b" icon={<svg />}>
+          Custom
+        </SideNav.Item>
+      </SideNav.Root>,
     );
-    await userEvent.click(trigger);
+    const icons = screen
+      .getAllByRole("link")
+      .map((link) => link.querySelector("svg")!.getBoundingClientRect());
+    for (const icon of icons) {
+      expect(icon.width).toBe(20);
+      expect(icon.height).toBe(20);
+    }
+    const textLeft = (name: string) => {
+      const range = document.createRange();
+      range.selectNodeContents(
+        screen.getByRole("link", { name }).lastChild as Node,
+      );
+      return range.getBoundingClientRect().left;
+    };
+    expect(textLeft("Plain")).toBe(textLeft("Custom"));
+  });
+
+  it("stacks items 2px apart, with more space around a group", () => {
+    render(<Nav />);
+    const top = (name: string) =>
+      screen.getByRole("link", { name }).getBoundingClientRect().top;
+    const bottom = (name: string) =>
+      screen.getByRole("link", { name }).getBoundingClientRect().bottom;
+    expect(top("Filters")).toBe(bottom("Emotes") + 2);
+    expect(top("About")).toBe(bottom("Filters") + 2 + 16);
+    const label = screen.getByText("Chat").getBoundingClientRect();
+    expect(label.top).toBe(bottom("Overview") + 2 + 16);
+  });
+
+  it("fills an item on hover", async () => {
+    render(<Nav />);
+    const filters = screen.getByRole("link", { name: "Filters" });
+    await userEvent.hover(filters);
     await settle();
-    expect(screen.getByRole("link", { name: "Filters" })).toBeVisible();
+    expect(getComputedStyle(filters).backgroundColor).toBe(
+      themeColor("neutral-3"),
+    );
+    expect(getComputedStyle(filters).color).toBe(themeColor("foreground"));
   });
 
   it("shows the active item on a neutral background", () => {

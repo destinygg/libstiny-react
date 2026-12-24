@@ -14,50 +14,40 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <SideNav.Root aria-label="Account">
-      <SideNav.Item href="#" active>
-        <UserIcon />
+      <SideNav.Item href="#" active icon={<UserIcon />}>
         Overview
       </SideNav.Item>
-      <SideNav.Item href="#">
-        <MessageIcon />
+      <SideNav.Item href="#" icon={<MessageIcon />}>
         Messages
       </SideNav.Item>
-      <SideNav.Item href="#">
-        <SettingsIcon />
+      <SideNav.Item href="#" icon={<SettingsIcon />}>
         Settings
       </SideNav.Item>
     </SideNav.Root>
   ),
 };
 
-/** Categories collapse from their heading, and start open. */
-export const Categories: Story = {
+/**
+ * Groups are flat sections under a label, always open. Items without
+ * an `icon` get a small circle, so their labels still line up.
+ */
+export const Groups: Story = {
   render: () => (
     <SideNav.Root aria-label="Settings">
-      <SideNav.Category>
-        <SideNav.CategoryTrigger>
-          <MessageIcon />
-          Chat
-        </SideNav.CategoryTrigger>
-        <SideNav.CategoryPanel>
-          <SideNav.Item href="#" active>
-            Emotes
-          </SideNav.Item>
-          <SideNav.Item href="#">Filters</SideNav.Item>
-          <SideNav.Item href="#">Highlights</SideNav.Item>
-        </SideNav.CategoryPanel>
-      </SideNav.Category>
-      <SideNav.Category defaultOpen={false}>
-        <SideNav.CategoryTrigger>
-          <UserIcon />
-          Account
-        </SideNav.CategoryTrigger>
-        <SideNav.CategoryPanel>
-          <SideNav.Item href="#">Profile</SideNav.Item>
-          <SideNav.Item href="#">Subscriptions</SideNav.Item>
-          <SideNav.Item href="#">Connections</SideNav.Item>
-        </SideNav.CategoryPanel>
-      </SideNav.Category>
+      <SideNav.Group>
+        <SideNav.GroupLabel>Chat</SideNav.GroupLabel>
+        <SideNav.Item href="#" active>
+          Emotes
+        </SideNav.Item>
+        <SideNav.Item href="#">Filters</SideNav.Item>
+        <SideNav.Item href="#">Highlights</SideNav.Item>
+      </SideNav.Group>
+      <SideNav.Group>
+        <SideNav.GroupLabel>Account</SideNav.GroupLabel>
+        <SideNav.Item href="#">Profile</SideNav.Item>
+        <SideNav.Item href="#">Subscriptions</SideNav.Item>
+        <SideNav.Item href="#">Connections</SideNav.Item>
+      </SideNav.Group>
     </SideNav.Root>
   ),
 };
