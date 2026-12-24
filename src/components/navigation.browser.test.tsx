@@ -140,28 +140,74 @@ describe("Breadcrumb", () => {
 });
 
 describe("Stepper", () => {
-  it("shares the width equally and colors each bar by status", () => {
-    render(
-      <div style={{ width: 600 }}>
+  function Steps({ width = 600 }: { width?: number }) {
+    return (
+      <div style={{ width }}>
         <Stepper.Root aria-label="Steps">
           <Stepper.Step status="complete">Upload your design</Stepper.Step>
           <Stepper.Step status="current">Details</Stepper.Step>
           <Stepper.Step>Review</Stepper.Step>
         </Stepper.Root>
-      </div>,
+      </div>
     );
+  }
+
+  it("shares the width equally, filling done and current bars in white", () => {
+    render(<Steps />);
     const steps = screen.getAllByRole("listitem");
     const widths = steps.map((step) => step.getBoundingClientRect().width);
     // Equal up to sub-pixel rounding: 584px doesn't split evenly in three.
     for (const width of widths) expect(width).toBeCloseTo(widths[0]!, 0);
-    const bars = steps.map(
-      (step) => getComputedStyle(step, "::before").backgroundColor,
-    );
-    expect(bars).toEqual([
-      themeColor("success-9"),
-      themeColor("primary-9"),
-      themeColor("neutral-9"),
+    const bars = steps.map((step) => getComputedStyle(step, "::before"));
+    expect(bars.map((bar) => bar.backgroundColor)).toEqual([
+      themeColor("foreground"),
+      themeColor("foreground"),
+      themeColor("neutral-6"),
     ]);
+    expect(bars[0]!.height).toBe("4px");
+  });
+
+  it("labels steps in sentence case, the current one brightest", () => {
+    render(<Steps />);
+    const label = (text: string) => getComputedStyle(screen.getByText(text));
+    expect(label("Details").textTransform).toBe("none");
+    expect(label("Details").fontSize).toBe("14px");
+    expect(label("Details").color).toBe(themeColor("foreground"));
+    expect(label("Review").color).toBe(themeColor("foreground-subtle"));
+  });
+
+  it("numbers the steps, with a check once one is done", () => {
+    render(<Steps />);
+    const [done, current, upcoming] = screen.getAllByRole("listitem");
+    expect(done!.querySelector("[aria-hidden] svg")).not.toBeNull();
+    const number = (step: HTMLElement) =>
+      getComputedStyle(step.querySelector("[aria-hidden] > span")!, "::before")
+        .content;
+    // Chrome reports counters unresolved; each step counts itself.
+    expect(number(current!)).toBe("counter(step)");
+    expect(number(upcoming!)).toBe("counter(step)");
+    expect(getComputedStyle(upcoming!).counterIncrement).toBe("step 1");
+    expect(getComputedStyle(screen.getByRole("list")).counterReset).toBe(
+      "step 0 total 3",
+    );
+  });
+
+  it("shows only the current step's line when narrow, keeping the rest for screen readers", () => {
+    render(<Steps width={320} />);
+    const details = screen.getByText("Details");
+    const prefix = getComputedStyle(details.firstElementChild!, "::before");
+    expect(prefix.content).toBe(
+      '"Step " counter(step) " of " counter(total) ": "',
+    );
+    expect(prefix.display).not.toBe("none");
+    const list = screen.getByRole("list").getBoundingClientRect();
+    // The line spans the whole stepper rather than its own column.
+    expect(details.parentElement!.getBoundingClientRect().width).toBe(
+      list.width,
+    );
+    const review = screen.getByText("Review").parentElement!;
+    expect(getComputedStyle(review).position).toBe("absolute");
+    expect(review.getBoundingClientRect().width).toBe(1);
   });
 });
 

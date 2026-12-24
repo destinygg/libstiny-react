@@ -20,3 +20,12 @@ export const Default: Story = {
     </Stepper.Root>
   ),
 };
+
+/**
+ * Below 28rem of its own width, it shows just the bars and a line for the
+ * current step. Screen readers still get every step.
+ */
+export const Narrow: Story = {
+  decorators: [(Story) => <div className="w-80">{Story()}</div>],
+  render: Default.render,
+};
