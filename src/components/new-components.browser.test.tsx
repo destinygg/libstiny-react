@@ -50,7 +50,7 @@ describe("Avatar", () => {
 });
 
 describe("Tooltip", () => {
-  it("shows above its trigger on hover", async () => {
+  it("shows above its trigger on hover, black on white", async () => {
     // Clear of the viewport's top edge, so it has room above.
     render(
       <div style={{ padding: 100 }}>
@@ -70,9 +70,9 @@ describe("Tooltip", () => {
     expect(popup.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       trigger.getBoundingClientRect().top,
     );
-    expect(getComputedStyle(popup).backgroundColor).toBe(
-      themeColor("neutral-4"),
-    );
+    expect(getComputedStyle(popup).backgroundColor).toBe(themeColor("white"));
+    expect(getComputedStyle(popup).color).toBe(themeColor("black"));
+    expect(getComputedStyle(popup).borderTopWidth).toBe("0px");
   });
 });
 

@@ -55,7 +55,9 @@ export function TooltipPopup({
           className={withBase(
             cn(
               popupSurfaceClassName,
-              "rounded-sm border-neutral-7 bg-neutral-4 px-2 py-1 text-body-100 font-medium text-foreground",
+              // Black on white, so it stands apart from the dark page and the
+              // popups around it.
+              "rounded-sm border-0 bg-white px-2 py-1 text-body-100 font-medium text-black",
               // Opening from one tooltip to the next, or on focus, skips the
               // animation.
               "data-instant:transition-none",
