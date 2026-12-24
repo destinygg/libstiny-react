@@ -5,8 +5,9 @@ import { cn } from "../utils/cn";
 import { XIcon } from "../utils/icons";
 
 /*
- * A banner in the page flow, for a message about the page or the account:
- * "Your subscription ends in 3 days". For short-lived feedback, use a toast.
+ * A compact notice in the page flow, for a message about the page or the
+ * account: "Your subscription ends in 3 days". For short-lived feedback, use
+ * a toast.
  *
  * It has no role by default. Give it `role="status"` to announce it when it
  * appears, or `role="alert"` if it's urgent.
@@ -14,8 +15,9 @@ import { XIcon } from "../utils/icons";
 
 const alertVariants = cva(
   [
-    "flex items-center gap-5 rounded-lg border p-5 [--title:currentColor]",
-    "[&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-6",
+    "flex items-center gap-3 rounded-md border px-4 py-3 [--title:currentColor]",
+    // An icon sits level with the title's first line, like the close button.
+    "[&>svg]:mt-0.5 [&>svg]:shrink-0 [&>svg]:self-start [&>svg:not([class*='size-'])]:size-5",
   ],
   {
     variants: {
@@ -81,7 +83,7 @@ export function AlertTitle({
     props: {
       ...props,
       className: cn(
-        "m-0 text-body-500 font-semibold text-(--title)",
+        "m-0 text-body-300 font-semibold text-(--title)",
         className,
       ),
     },
@@ -100,12 +102,12 @@ export function AlertDescription({
     ref,
     props: {
       ...props,
-      className: cn("m-0 text-body-200 font-medium", className),
+      className: cn("m-0 text-body-200", className),
     },
   });
 }
 
-/** Buttons at the end of the banner. */
+/** Buttons at the end of the alert. Small ones (`size="sm"`) fit best. */
 export function AlertActions({
   render,
   ref,
@@ -124,8 +126,8 @@ export function AlertActions({
 }
 
 /**
- * An × at the end that dismisses the banner. Labelled "Dismiss" unless given
- * an `aria-label`; removing the banner is up to you, in `onClick`.
+ * An × at the end that dismisses the alert. Labelled "Dismiss" unless given
+ * an `aria-label`; removing the alert is up to you, in `onClick`.
  */
 export function AlertCloseButton({
   className,

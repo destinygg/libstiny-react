@@ -54,7 +54,7 @@ export const Intents: Story = {
   ),
 };
 
-/** `Alert.CloseButton` adds an ×; removing the banner is up to you. */
+/** `Alert.CloseButton` adds an ×; removing the alert is up to you. */
 export const Dismissible: Story = {
   render: function Render() {
     const [open, setOpen] = useState(true);

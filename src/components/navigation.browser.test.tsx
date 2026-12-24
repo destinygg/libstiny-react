@@ -123,6 +123,35 @@ describe("Stepper", () => {
 });
 
 describe("Alert", () => {
+  it("is compact, with its icon level with the title", () => {
+    render(
+      <Alert.Root data-testid="alert">
+        <svg data-testid="icon" />
+        <Alert.Content>
+          <Alert.Title>Title</Alert.Title>
+          <Alert.Description>
+            A description long enough to wrap onto a second line, and then a
+            third, in a narrow alert.
+          </Alert.Description>
+        </Alert.Content>
+      </Alert.Root>,
+    );
+    const alert = getComputedStyle(screen.getByTestId("alert"));
+    expect(alert.padding).toBe("12px 16px");
+    expect(alert.columnGap).toBe("12px");
+    expect(alert.borderRadius).toBe("10px");
+    const title = screen.getByText("Title");
+    expect(getComputedStyle(title).fontSize).toBe("16px");
+    expect(getComputedStyle(title).fontWeight).toBe("600");
+    const text = screen.getByText(/A description/);
+    expect(getComputedStyle(text).fontSize).toBe("14px");
+    expect(getComputedStyle(text).fontWeight).toBe("400");
+    const icon = screen.getByTestId("icon").getBoundingClientRect();
+    const line = title.getBoundingClientRect();
+    expect(icon.height).toBe(20);
+    expect(icon.top + icon.height / 2).toBe(line.top + line.height / 2);
+  });
+
   it("gives a neutral alert a brighter title than its text", () => {
     render(
       <Alert.Root>
