@@ -51,3 +51,40 @@ export const Groups: Story = {
     </SideNav.Root>
   ),
 };
+
+const adminPages = {
+  Users: ["Accounts", "Bans", "Roles", "Flairs", "Gifts"],
+  Chat: ["Moderation", "Emotes", "Filters", "Highlights", "Bots"],
+  Money: ["Subscriptions", "Donations", "Payouts", "Refunds"],
+  Site: ["Pages", "Navigation", "Settings", "Audit log"],
+};
+
+/**
+ * `SideNav.Search` filters a long nav as you type, matching labels and
+ * `keywords`: try "mute", which finds Moderation. Enter opens the first
+ * match and Escape clears.
+ */
+export const Search: Story = {
+  // Top-aligned like a real sidebar, so the box stays put as the list shrinks.
+  parameters: { layout: "padded" },
+  render: () => (
+    <SideNav.Root aria-label="Admin">
+      <SideNav.Search />
+      {Object.entries(adminPages).map(([group, pages]) => (
+        <SideNav.Group key={group}>
+          <SideNav.GroupLabel>{group}</SideNav.GroupLabel>
+          {pages.map((page) => (
+            <SideNav.Item
+              key={page}
+              href="#"
+              active={page === "Emotes"}
+              keywords={page === "Moderation" ? ["ban", "mute"] : undefined}
+            >
+              {page}
+            </SideNav.Item>
+          ))}
+        </SideNav.Group>
+      ))}
+    </SideNav.Root>
+  ),
+};

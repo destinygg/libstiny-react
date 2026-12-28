@@ -269,3 +269,52 @@ describe("Alert", () => {
     );
   });
 });
+
+describe("SideNav.Search", () => {
+  it("takes filtered-out items, and groups left empty, out of the layout", async () => {
+    render(
+      <SideNav.Root aria-label="Admin" style={{ width: 240 }}>
+        <SideNav.Search />
+        <SideNav.Item href="#overview">Overview</SideNav.Item>
+        <SideNav.Group data-testid="chat">
+          <SideNav.GroupLabel>Chat</SideNav.GroupLabel>
+          <SideNav.Item href="#emotes">Emotes</SideNav.Item>
+        </SideNav.Group>
+      </SideNav.Root>,
+    );
+    const emotes = screen.getByRole("link", { name: "Emotes" });
+    const chat = screen.getByTestId("chat");
+    expect(getComputedStyle(chat).display).toBe("flex");
+    await userEvent.type(screen.getByRole("searchbox"), "over");
+    expect(getComputedStyle(emotes).display).toBe("none");
+    expect(getComputedStyle(chat).display).toBe("none");
+    expect(
+      getComputedStyle(screen.getByRole("link", { name: "Overview" })).display,
+    ).toBe("flex");
+  });
+
+  it("is a borderless row like an item, its magnifier lined up with their icons", async () => {
+    render(
+      <SideNav.Root aria-label="Admin" style={{ width: 240 }}>
+        <SideNav.Search />
+        <SideNav.Item href="#overview">Overview</SideNav.Item>
+      </SideNav.Root>,
+    );
+    const search = screen.getByRole("searchbox");
+    const row = search.parentElement!;
+    const style = getComputedStyle(row);
+    expect(style.borderTopWidth).toBe("0px");
+    expect(style.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    expect(row.getBoundingClientRect().height).toBe(40);
+    const link = screen.getByRole("link", { name: "Overview" });
+    expect(row.querySelector("svg")!.getBoundingClientRect().left).toBe(
+      link.querySelector("svg")!.getBoundingClientRect().left,
+    );
+    expect(getComputedStyle(search).fontSize).toBe(
+      getComputedStyle(link).fontSize,
+    );
+    await userEvent.click(search);
+    await settle();
+    expect(getComputedStyle(row).backgroundColor).toBe(themeColor("neutral-3"));
+  });
+});
