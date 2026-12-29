@@ -8,7 +8,7 @@ export function Checkbox({ className, ...props }: BaseCheckbox.Root.Props) {
         [
           "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-xs",
           "border border-neutral-7 bg-surface text-foreground transition-colors duration-150",
-          "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary-9",
           // Checked and hover styles are scoped to enabled checkboxes, so a
           // disabled one looks the same whatever its state.
           "hover:not-data-disabled:border-neutral-8",

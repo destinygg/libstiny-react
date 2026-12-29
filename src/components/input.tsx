@@ -183,7 +183,7 @@ export function InputGroup({
 const groupButtonClassName = [
   "-mr-1 flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-subtle",
   "transition-colors duration-150 hover:text-foreground",
-  "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+  "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary-9",
   "[&_svg]:size-4",
 ].join(" ");
 

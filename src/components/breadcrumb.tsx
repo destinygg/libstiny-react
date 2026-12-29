@@ -45,7 +45,7 @@ export function BreadcrumbLink({
       className: cn(
         [
           "inline-flex items-center gap-1.5 rounded-xs text-foreground-muted no-underline transition-colors duration-150 hover:text-foreground",
-          "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary-9",
           "[&_svg]:size-[1.05em] [&_svg]:shrink-0",
         ],
         className,

@@ -34,7 +34,7 @@ const itemVariants = cva(
     // A pressed Toggle reads in the brand color, so it stands apart from a
     // hovered button.
     "data-pressed:bg-primary-4 data-pressed:text-primary-11 hover:not-data-disabled:data-pressed:bg-primary-5",
-    "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary-9",
     // A disabled control stays in place, dimmed.
     "data-disabled:cursor-not-allowed data-disabled:opacity-40",
     "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",

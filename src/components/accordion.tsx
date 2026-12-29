@@ -54,7 +54,7 @@ export function AccordionTrigger({
           [
             "group/trigger flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left",
             "text-body-300 font-semibold text-foreground transition-colors duration-150 hover:text-primary-11",
-            "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
+            "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary-9",
             "data-disabled:cursor-not-allowed data-disabled:text-foreground-subtle",
           ].join(" "),
           className,

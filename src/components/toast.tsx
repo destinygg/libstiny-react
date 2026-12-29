@@ -31,7 +31,7 @@ const rootClassName = [
   "absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom select-none",
   "in-data-[position=top-center]:top-0 in-data-[position=top-center]:bottom-auto in-data-[position=top-center]:origin-top",
   "rounded-md border border-neutral-6 bg-neutral-3 text-foreground-muted shadow-popover [--title:var(--color-foreground)]",
-  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
+  "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary-9",
   "data-[type=info]:border-primary-6 data-[type=info]:bg-primary-3 data-[type=info]:text-primary-11 data-[type=info]:[--title:currentColor]",
   "data-[type=success]:border-success-6 data-[type=success]:bg-success-3 data-[type=success]:text-success-11 data-[type=success]:[--title:currentColor]",
   "data-[type=error]:border-danger-6 data-[type=error]:bg-danger-3 data-[type=error]:text-danger-11 data-[type=error]:[--title:currentColor]",
@@ -92,7 +92,7 @@ function ToastList({ position }: { position: ToastPosition }) {
             // so it stays centered in a toast without a title.
             "my-0.5 -mr-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-xs",
             "opacity-70 transition-opacity duration-150 hover:opacity-100",
-            "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+            "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary-9",
           ].join(" ")}
         >
           <XIcon className="size-4" />

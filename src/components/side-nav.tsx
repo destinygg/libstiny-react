@@ -199,7 +199,7 @@ export function SideNavSearch({
           <button
             type="button"
             aria-label="Clear search"
-            className="-mr-1 flex size-6 cursor-pointer items-center justify-center rounded-sm hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary-9"
+            className="-mr-1 flex size-6 cursor-pointer items-center justify-center rounded-sm hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary-9"
             onClick={() => {
               root?.setQuery("");
               inputRef.current?.focus();
@@ -273,7 +273,7 @@ export function SideNavItem({
           "flex h-10 shrink-0 cursor-pointer items-center gap-4 rounded-md px-4",
           "text-body-300 font-medium text-foreground-muted no-underline transition-colors duration-150",
           "hover:bg-neutral-3 hover:text-foreground data-active:bg-neutral-4 data-active:text-foreground data-active:hover:bg-neutral-5",
-          "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary-9",
           "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
         ],
         className,

@@ -32,7 +32,7 @@ export function Choicebox({
         [
           "group/choicebox relative flex cursor-pointer flex-col gap-1 rounded-md border p-5 pr-12",
           "border-neutral-7 bg-surface transition-[background-color,border-color,box-shadow] duration-150",
-          "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary-9",
           "hover:not-data-disabled:border-neutral-8 hover:not-data-disabled:bg-neutral-3",
           "data-checked:border-primary-7 data-checked:bg-primary-3 data-checked:shadow-glow-primary",
           "hover:not-data-disabled:data-checked:border-primary-8 hover:not-data-disabled:data-checked:bg-primary-4",

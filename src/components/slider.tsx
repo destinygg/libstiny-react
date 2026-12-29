@@ -51,7 +51,7 @@ export function SliderThumb({ className, ...props }: BaseSlider.Thumb.Props) {
       className={withBase(
         [
           "size-5 rounded-full border-2 border-primary-9 bg-white shadow-popover select-none",
-          "transition-[scale] duration-150 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary-9",
+          "transition-[scale] duration-150 has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-primary-9",
           "in-data-dragging:scale-110 data-disabled:border-neutral-8",
         ].join(" "),
         className,

@@ -15,7 +15,7 @@ const toggleVariants = cva(
     "text-body-200 font-semibold text-foreground-muted transition-colors duration-150",
     "hover:not-data-disabled:bg-neutral-3 hover:not-data-disabled:text-foreground",
     "data-pressed:bg-primary-3 data-pressed:text-primary-11 hover:not-data-disabled:data-pressed:bg-primary-4 hover:not-data-disabled:data-pressed:text-primary-11",
-    "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
+    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary-9",
     "data-disabled:cursor-not-allowed data-disabled:opacity-40",
     "[&_svg]:shrink-0",
   ],

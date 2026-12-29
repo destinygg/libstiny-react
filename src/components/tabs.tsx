@@ -121,7 +121,7 @@ export function TabsTab({ className, ...props }: BaseTabs.Tab.Props) {
           "flex h-10 shrink-0 cursor-pointer items-center justify-center gap-3 px-4 whitespace-nowrap select-none data-[orientation=vertical]:justify-start",
           "text-body-300 font-medium text-foreground transition-colors duration-150",
           "hover:not-data-disabled:bg-neutral-3 data-active:text-primary-11",
-          "outline-none focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary-9",
+          "outline-none focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary-9",
           "data-disabled:cursor-not-allowed data-disabled:text-foreground-subtle",
           "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
         ].join(" "),
@@ -136,7 +136,7 @@ export function TabsPanel({ className, ...props }: BaseTabs.Panel.Props) {
   return (
     <BaseTabs.Panel
       className={withBase(
-        "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+        "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary-9",
         className,
       )}
       {...props}

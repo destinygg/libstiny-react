@@ -48,7 +48,7 @@ export function TableRoot({
           "rounded-xl border border-border bg-surface",
           // The fade would hide the edges of a ring on the scrolling element,
           // so the box draws it.
-          "has-[>:focus-visible]:outline-2 has-[>:focus-visible]:outline-offset-2 has-[>:focus-visible]:outline-primary-9",
+          "has-[>:focus-visible]:outline-2 has-[>:focus-visible]:outline-solid has-[>:focus-visible]:outline-offset-2 has-[>:focus-visible]:outline-primary-9",
         ].join(" "),
         rootProps.className,
       )}
@@ -177,7 +177,7 @@ export function TableHead({
           onClick={onSort}
           className={cn(
             "-mx-1 inline-flex cursor-pointer items-center gap-1.5 rounded-xs px-1 uppercase transition-colors duration-150 hover:text-foreground",
-            "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+            "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary-9",
             sort !== "none" && "text-foreground",
           )}
         >

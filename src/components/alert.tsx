@@ -143,7 +143,7 @@ export function AlertCloseButton({
         [
           "-m-1 flex size-8 shrink-0 cursor-pointer items-center justify-center self-start rounded-sm",
           "opacity-70 transition-opacity duration-150 hover:opacity-100",
-          "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary-9",
           "[&_svg:not([class*='size-'])]:size-5",
         ],
         className,

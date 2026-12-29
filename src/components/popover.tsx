@@ -127,7 +127,7 @@ export function PopoverCloseButton({
         [
           "absolute top-3 right-3 flex size-6 cursor-pointer items-center justify-center rounded-xs",
           "text-foreground-subtle transition-colors duration-150 hover:text-foreground",
-          "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary-9",
           "[&_svg:not([class*='size-'])]:size-4",
         ].join(" "),
         className,

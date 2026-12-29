@@ -222,7 +222,7 @@ export function DrawerItem({
           "flex h-10 shrink-0 cursor-pointer items-center gap-4 rounded-md px-4",
           "text-body-300 font-medium text-foreground no-underline transition-colors duration-150",
           "hover:bg-neutral-3 data-active:bg-primary-3 data-active:text-primary-11 data-active:hover:bg-primary-4",
-          "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary-9",
           "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
         ],
         className,

@@ -8,7 +8,7 @@ export const buttonVariants = cva(
   [
     "relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap select-none",
     "rounded-md text-body-200 font-semibold transition-colors duration-150",
-    "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
+    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary-9",
     "[&_svg]:shrink-0",
     // A loading button is disabled too, but keeps its intent's colors.
     "data-disabled:not-data-loading:cursor-not-allowed data-disabled:not-data-loading:bg-neutral-3 data-disabled:not-data-loading:text-neutral-10 data-disabled:not-data-loading:inset-ring data-disabled:not-data-loading:inset-ring-neutral-6",

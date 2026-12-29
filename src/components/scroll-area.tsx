@@ -46,7 +46,7 @@ export function ScrollArea({
         {...viewportProps}
         className={withBase(
           cn(
-            "min-h-0 flex-1 overscroll-contain rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-9",
+            "min-h-0 flex-1 overscroll-contain rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-primary-9",
             fade &&
               "[--fade:2rem] [mask-image:linear-gradient(to_bottom,transparent,black_min(var(--fade),var(--scroll-area-overflow-y-start,0px)),black_calc(100%-min(var(--fade),var(--scroll-area-overflow-y-end,0px))),transparent)]",
           ),

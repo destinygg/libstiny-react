@@ -23,7 +23,7 @@ const itemClassName = [
   "text-body-200 font-semibold text-foreground-muted no-underline tabular-nums transition-colors duration-150",
   "hover:bg-neutral-3 hover:text-foreground",
   "aria-[current=page]:bg-neutral-4 aria-[current=page]:text-foreground",
-  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
+  "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary-9",
   "aria-disabled:pointer-events-none aria-disabled:opacity-40",
   "[&_svg]:size-4 [&_svg]:shrink-0",
 ].join(" ");

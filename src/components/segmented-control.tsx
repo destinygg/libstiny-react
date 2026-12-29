@@ -39,7 +39,7 @@ const itemVariants = cva(
     // Nested inside the root's padding, so the corners stay concentric.
     "rounded-[calc(var(--radius-md)-0.1875rem)]",
     "text-body-200 font-semibold text-foreground-subtle transition-colors duration-150",
-    "outline-none focus-visible:outline-2 focus-visible:outline-primary-9",
+    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary-9",
     "hover:not-data-disabled:text-foreground in-data-full-width:flex-1",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
     "[&_svg]:shrink-0 [&_svg]:text-neutral-9 [&_svg]:transition-colors [&_svg]:duration-150 [&_svg:not([class*='size-'])]:size-3.75",

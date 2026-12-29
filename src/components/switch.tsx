@@ -7,7 +7,7 @@ const rootVariants = cva(
     "relative inline-flex shrink-0 cursor-pointer items-center rounded-full p-1",
     "bg-neutral-3 transition-colors duration-150 hover:not-data-disabled:bg-neutral-4",
     "data-checked:bg-primary-9 hover:not-data-disabled:data-checked:bg-primary-10",
-    "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-9",
+    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary-9",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
   ],
   {

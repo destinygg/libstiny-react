@@ -40,7 +40,7 @@ export function CardRoot({
         "data-interactive:cursor-pointer data-interactive:no-underline data-interactive:transition-colors data-interactive:duration-150",
         "data-interactive:hover:border-neutral-8 data-interactive:hover:bg-neutral-3",
         "data-interactive:data-prominent:hover:border-primary-8 data-interactive:data-prominent:hover:bg-primary-3",
-        "outline-none data-interactive:focus-visible:outline-2 data-interactive:focus-visible:outline-offset-2 data-interactive:focus-visible:outline-primary-9",
+        "outline-none data-interactive:focus-visible:outline-2 data-interactive:focus-visible:outline-solid data-interactive:focus-visible:outline-offset-2 data-interactive:focus-visible:outline-primary-9",
         className,
       ),
     },
