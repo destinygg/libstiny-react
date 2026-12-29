@@ -22,8 +22,9 @@ SOFTWARE.
 
 ---
 
-The default Avatar image ("buddy", in src/utils/buddy.ts and the built files
-that include it) is not covered by the license above. It is part of the
-destiny.gg website design, which is licensed under a Creative Commons
-Attribution-NonCommercial-NoDerivs 3.0 Unported License:
+The profile photos (the default Avatar image "buddy" in src/utils/buddy.ts
+and the built files that include it, and stories/assets/profile-photo-*.webp)
+are the property of Destiny.gg and are not covered by the MIT license above.
+They are part of the destiny.gg website design, which is licensed under a
+Creative Commons Attribution-NonCommercial-NoDerivs 3.0 Unported License:
 https://creativecommons.org/licenses/by-nc-nd/3.0/
