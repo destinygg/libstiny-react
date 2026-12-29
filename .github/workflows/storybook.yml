@@ -1,0 +1,38 @@
+name: Deploy Storybook
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+# A newer push cancels a deploy that hasn't started, but never one that has.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build-storybook
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: storybook-static
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Must be the repo's github-pages environment, which only main may deploy to.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      # Proves to Pages that the artifact came from this workflow.
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
