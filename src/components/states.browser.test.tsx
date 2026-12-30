@@ -114,6 +114,33 @@ describe("Button", () => {
     expect(spinner.left - box.left).toBeCloseTo(box.right - spinner.right, 0);
   });
 
+  it("keeps an icon 8px from its label at every size, loading or not", async () => {
+    for (const size of ["sm", "md", "lg"] as const) {
+      const content = (
+        <>
+          <svg />
+          Add to your stream
+        </>
+      );
+      const { rerender, unmount } = render(
+        <Button size={size}>{content}</Button>,
+      );
+      const button = screen.getByRole("button");
+      expect(getComputedStyle(button).columnGap).toBe("8px");
+      const width = button.getBoundingClientRect().width;
+      rerender(
+        <Button size={size} loading>
+          {content}
+        </Button>,
+      );
+      await settle();
+      const wrapper = button.querySelector("span")!;
+      expect(getComputedStyle(wrapper).columnGap).toBe("8px");
+      expect(button.getBoundingClientRect().width).toBe(width);
+      unmount();
+    }
+  });
+
   it("lets an icon set its own size", async () => {
     render(
       <Button aria-label="Add">

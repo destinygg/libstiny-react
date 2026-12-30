@@ -31,7 +31,7 @@ export const buttonVariants = cva(
       size: {
         sm: "h-8 gap-2 px-3 [&_svg:not([class*='size-'])]:size-4",
         md: "h-10 gap-2 px-4 [&_svg:not([class*='size-'])]:size-5",
-        lg: "h-12 gap-4 px-6 text-body-300 [&_svg:not([class*='size-'])]:size-6",
+        lg: "h-12 gap-2 px-6 text-body-300 [&_svg:not([class*='size-'])]:size-6",
       },
       iconOnly: {
         true: "aspect-square px-0",
